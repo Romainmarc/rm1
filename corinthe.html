@@ -13,6 +13,13 @@
   font-style: normal;
 }
 
+    @font-face {
+  font-family: 'MFCorinthe';
+  src: url('fonts/MFCorintheVF.ttf') format('truetype');
+  font-weight: 100 700;
+  font-style: normal;
+}
+
     *, *::before, *::after {
       margin: 0;
       padding: 0;
@@ -92,7 +99,7 @@
 }
 
 .project-title {
-  font-family: 'MFBeachClub', sans-serif;
+  font-family: 'MFCorinthe', 'MFBeachClub', sans-serif;
   font-size: clamp(60px, 11vw, 160px);
   font-weight: 400;
   text-transform: uppercase;
@@ -102,23 +109,27 @@
   line-height: 0.9em;
   cursor: default;
   opacity: 0;
-  transform: translateY(14px);
-  font-variation-settings: 'wght' 400, 'SRFS' 0, 'STCL' 0;
-  transition: opacity 0.8s ease,
-              transform 1.1s cubic-bezier(0.16, 1, 0.3, 1),
-              font-variation-settings 0.55s cubic-bezier(0.16, 1, 0.3, 1),
-              letter-spacing 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: opacity 0.8s ease;
 }
 
-.project-title.show {
-  opacity: 1;
-  transform: translateY(0);
+.project-title.show { opacity: 1; }
+
+.project-title .l {
+  display: inline-block;
+  font-variation-settings: 'wght' 100;
 }
 
-.project-title:hover {
-  font-variation-settings: 'wght' 400, 'SRFS' 100, 'STCL' 0;
-  letter-spacing: 0.02em;
-}
+    /* Section d'ouverture fixe : le reste de la page défile par-dessus */
+    #s-title {
+      position: sticky;
+      top: 0;
+      z-index: 0;
+    }
+
+    #s-meta, #s-grid, #s-video, #s-footer {
+      position: relative;
+      z-index: 1;
+    }
 
     /* ══════════════════════════════
        SECTION 2 — META
@@ -183,6 +194,25 @@
       display: block;
       background: #ffffff;
         border-radius: 8px;
+    }
+
+    /* Image à 60 % de la boîte, sans recadrage */
+    .fit-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 100vh;
+      background: #000000;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .fit-wrap img {
+      width: 60%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
     }
 
     .col-1      .grid-img { height: 100vh; }
@@ -328,6 +358,9 @@
 
       .stack { gap: 10px; }
 
+      .fit-wrap { height: auto; }
+      .fit-wrap img { width: 100%; height: auto; }
+
       /* Natural image height (no more vh-based heights) */
       .col-1 .grid-img,
       .col-2 .grid-img,
@@ -420,15 +453,14 @@ An exquisite serif typeface meticulously crafted to echo the grandeur of ancient
         <img class="grid-img" src="links/corinthe/corinthe3.jpg" alt="" />
         <img class="grid-img" src="links/corinthe/corinthe4.jpg" alt="" />
       </div>
-          
         
+                      <div class="grid-row col-1">
+        <img class="grid-img" src="links/corinthe/corinthe11.jpg" alt="" />
+      </div>
+            
                       <div class="grid-row col-2">
         <img class="grid-img" src="links/corinthe/corinthe6.jpg" alt="" />
         <img class="grid-img" src="links/corinthe/corinthe5.jpg" alt="" />
-      </div>
-        
-              <div class="grid-row col-1">
-        <img class="grid-img" src="links/corinthe/corinthe11.jpg" alt="" />
       </div>
 
                       <div class="grid-row col-2">
@@ -441,7 +473,11 @@ An exquisite serif typeface meticulously crafted to echo the grandeur of ancient
         <img class="grid-img" src="links/corinthe/corinthe10.jpg" alt="" />
       </div>
         
-
+             <div class="grid-row col-1">
+        <div class="fit-wrap">
+          <img src="links/corinthe/mf-corinthe_8.webp" alt="" />
+        </div>
+      </div>
         
     </section>
 
@@ -476,11 +512,48 @@ An exquisite serif typeface meticulously crafted to echo the grandeur of ancient
   </div>
 
     <script>
-    document.fonts.ready.then(() => {
-  setTimeout(() => {
-    document.querySelector('.project-title').classList.add('show');
-  }, 100);
-});
+    /* Titre : graisse identique sur toutes les lettres, de Thin (100) à Bold (700), en boucle */
+    (function () {
+      const title = document.querySelector('.project-title');
+      const WMIN = 100, WMAX = 700;
+      const PERIOD = 3.2;   // durée (s) d'un cycle Thin → Bold → Thin
+      const LAG = 0;        // 0 = toutes les lettres ont la même graisse au même instant
+
+      const text = title.textContent.trim();
+      title.setAttribute('aria-label', text);
+      title.textContent = '';
+      const letters = [];
+      for (const ch of text) {
+        if (ch === ' ') { title.appendChild(document.createTextNode(' ')); continue; }
+        const span = document.createElement('span');
+        span.className = 'l';
+        span.setAttribute('aria-hidden', 'true');
+        span.textContent = ch;
+        title.appendChild(span);
+        letters.push(span);
+      }
+
+      const smooth = k => k * k * (3 - 2 * k);
+      function setWeights(t) {
+        letters.forEach((el, i) => {
+          const k = 0.5 + 0.5 * Math.sin((t / PERIOD) * Math.PI * 2 - i * LAG - Math.PI / 2);
+          el.style.fontVariationSettings = "'wght' " + (WMIN + (WMAX - WMIN) * smooth(k)).toFixed(1);
+        });
+      }
+      setWeights(0);
+
+      document.fonts.ready.then(() => {
+        setTimeout(() => {
+          title.classList.add('show');
+          if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            letters.forEach(el => el.style.fontVariationSettings = "'wght' 400");
+            return;
+          }
+          const t0 = performance.now();
+          (function frame(now) { setWeights((now - t0) / 1000); requestAnimationFrame(frame); })(t0);
+        }, 100);
+      });
+    })();
     </script>
     
 </body>

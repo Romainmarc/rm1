@@ -13,6 +13,13 @@
   font-style: normal;
 }
 
+    @font-face {
+      font-family: 'DiorSansVF';
+      src: url('fonts/DIORSANSVF.ttf') format('truetype');
+      font-weight: 100 700;   /* axe wght : 100 (Thin) → 700 (Bold) */
+      font-style: normal;
+    }
+
     *, *::before, *::after {
       margin: 0;
       padding: 0;
@@ -65,7 +72,7 @@
     .nav-link {
       font-size: 15px;
       letter-spacing: 0;
-      color: #888;
+      color: #1A1A1A;
       text-decoration: none;
       text-transform: uppercase;
       transition: opacity 0.2s ease;
@@ -92,7 +99,7 @@
 }
 
 .project-title {
-  font-family: 'MFBeachClub', sans-serif;
+  font-family: 'DiorSansVF', sans-serif;
   font-size: clamp(60px, 11vw, 160px);
   font-weight: 400;
   text-transform: uppercase;
@@ -100,25 +107,31 @@
   color: #1A1A1A;
   text-align: center;
   line-height: 0.9em;
+  white-space: nowrap;
   cursor: default;
   opacity: 0;
-  transform: translateY(14px);
-  font-variation-settings: 'wght' 400, 'SRFS' 0, 'STCL' 0;
-  transition: opacity 0.8s ease,
-              transform 1.1s cubic-bezier(0.16, 1, 0.3, 1),
-              font-variation-settings 0.55s cubic-bezier(0.16, 1, 0.3, 1),
-              letter-spacing 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: opacity 0.8s ease;
 }
 
-.project-title.show {
-  opacity: 1;
-  transform: translateY(0);
+.project-title.show { opacity: 1; }
+
+/* Chaque lettre a sa propre graisse et son propre italique, pilotés en continu par le script */
+.project-title .l {
+  display: inline-block;
+  font-variation-settings: 'wght' 100, 'ital' 0;
 }
 
-.project-title:hover {
-  font-variation-settings: 'wght' 400, 'SRFS' 100, 'STCL' 0;
-  letter-spacing: 0.02em;
-}
+    /* Section d'ouverture fixe : le reste de la page défile par-dessus */
+    #s-title {
+      position: sticky;
+      top: 0;
+      z-index: 0;
+    }
+
+    #s-meta, #s-grid, #s-video, #s-footer {
+      position: relative;
+      z-index: 1;
+    }
 
     /* ══════════════════════════════
        SECTION 2 — META
@@ -290,7 +303,7 @@
       /* TITLE */
       #s-title { height: 100svh; }
       .project-title {
-        font-size: clamp(40px, 15vw, 96px);
+        font-size: clamp(30px, 11vw, 96px);
         padding: 0 16px;
       }
 
@@ -456,12 +469,69 @@ variation. The ascenders become more discreet, gently softened, allowing the for
   </div>
 
     <script>
-    document.fonts.ready.then(() => {
-  setTimeout(() => {
-    document.querySelector('.project-title').classList.add('show');
-  }, 100);
-});
+    /* ══════════════════════════════
+       TITRE — animation de graisse (axe wght : 100 → 700) et d'italique (axe ital : 0 → 1)
+       Deux ondes parcourent les lettres de gauche à droite, en boucle, à des rythmes
+       différents : chaque lettre passe de Thin à Bold et de droit à italique avec un
+       léger décalage sur sa voisine.
+    ══════════════════════════════ */
+    (function () {
+      const title = document.querySelector('.project-title');
+
+      const WMIN = 100, WMAX = 700;   // bornes de l'axe de graisse
+      const PERIOD = 3.2;             // durée (s) d'un cycle Thin → Bold → Thin
+      const LAG = 0.38;               // décalage (rad) entre deux lettres : sens et largeur de l'onde
+
+      const IMIN = 0, IMAX = 1;       // bornes de l'axe d'italique
+      const I_PERIOD = 4.8;           // durée (s) d'un cycle droit → italique → droit
+      const I_LAG = 0.5;              // décalage (rad) entre deux lettres pour l'italique
+
+      // Découpe le titre en lettres
+      const text = title.textContent.trim();
+      title.setAttribute('aria-label', text);
+      title.textContent = '';
+      const letters = [];
+      for (const ch of text) {
+        if (ch === ' ') { title.appendChild(document.createTextNode(' ')); continue; }
+        const span = document.createElement('span');
+        span.className = 'l';
+        span.setAttribute('aria-hidden', 'true');
+        span.textContent = ch;
+        title.appendChild(span);
+        letters.push(span);
+      }
+
+      const smooth = k => k * k * (3 - 2 * k);   // adoucit les extrémités de l'onde
+
+      function setWeights(t) {
+        letters.forEach((el, i) => {
+          const k = 0.5 + 0.5 * Math.sin((t / PERIOD) * Math.PI * 2 - i * LAG - Math.PI / 2);
+          const w = WMIN + (WMAX - WMIN) * smooth(k);
+          const ki = 0.5 + 0.5 * Math.sin((t / I_PERIOD) * Math.PI * 2 - i * I_LAG);
+          const it = IMIN + (IMAX - IMIN) * smooth(ki);
+          el.style.fontVariationSettings = "'wght' " + w.toFixed(1) + ", 'ital' " + it.toFixed(3);
+        });
+      }
+
+      function start() {
+        title.classList.add('show');
+
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          letters.forEach(el => el.style.fontVariationSettings = "'wght' 400, 'ital' 0");
+          return;
+        }
+
+        const t0 = performance.now();
+        (function frame(now) {
+          setWeights((now - t0) / 1000);
+          requestAnimationFrame(frame);
+        })(t0);
+      }
+
+      setWeights(0);
+      document.fonts.ready.then(() => setTimeout(start, 100));
+    })();
     </script>
-    
+
 </body>
 </html>

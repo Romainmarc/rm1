@@ -142,18 +142,31 @@
         opacity: 0%;
     }
 
-    /* ── FADE IN ANIMATION ── */
-    .bio,
-    .contact {
-      opacity: 0;
-      transform: translateY(100px);
-      transition: opacity 4s ease, transform 2s cubic-bezier(0.16, 1, 0.3, 1);
+    /* ══════════════════════════════
+       TEXTE D'INFORMATION — les lettres glissent depuis le bas (sans fondu),
+       chacune masquée par sa propre boîte : rien ne déborde sur les lignes voisines
+    ══════════════════════════════ */
+    .word { display: inline-block; white-space: nowrap; }
+
+    .info-text .char {
+      display: inline-block;
+      clip-path: inset(0);
     }
 
-    .bio.show,
-    .contact.show {
-      opacity: 1;
-      transform: translateY(0);
+    .info-text .ci {
+      display: inline-block;
+      opacity: 0;
+      transform: translateY(110%);
+      transition: transform 1.1s cubic-bezier(0.16, 1, 0.3, 1),
+                  opacity 0.6s ease;      /* léger fondu */
+      will-change: transform, opacity;
+    }
+
+    .info-text .char.in .ci { opacity: 1; transform: translateY(0); }
+    .info-text.done .char { clip-path: none; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .info-text .ci { opacity: 1; transform: none; transition: none; }
     }
 
     /* ══════════════════════════════
@@ -208,11 +221,11 @@
     </nav>
 
     <div class="content">
-      <p class="bio">Paris-based graphic designer, I collaborate to develop distinctive visual identities and creative systems. From initial concept and strategic thinking to art direction and final execution, I take a holistic approach to design, combining a strong sensitivity to typography, visual language, and detail with a clear understanding of each project’s objectives.<br><br>
+      <p class="bio info-text">Paris-based graphic designer, I collaborate to develop distinctive visual identities and creative systems. From initial concept and strategic thinking to art direction and final execution, I take a holistic approach to design, combining a strong sensitivity to typography, visual language, and detail with a clear understanding of each project’s objectives.<br><br>
 
 Co-founder of Milletype Foundry, an independent type foundry established with Corentin Echivard, focusing on contemporary type design and bespoke typographic solutions.
 <br><br>Slanted Support independent type II, 2025<br>Type01 #10, 2025<br>Puces Typos #15, 2024<br>Speaker at By Machine of loving grace<br>Featured online on Étapes<br>Featured online on Ephemerides.Fun</p>
-      <div class="contact">
+      <div class="contact info-text">
         <a href="tel:0638697719">+33(0)6.31.41.14.65</a><br>
         <a href="mailto:hello@romainmarc.fr">hello@romainmarc.fr</a><br>
         <span>Paris</span>
@@ -236,8 +249,62 @@ Co-founder of Milletype Foundry, an independent type foundry established with Co
     document.fonts.ready.then(fitTagline);
     window.addEventListener('resize', fitTagline);
 
-    setTimeout(() => document.querySelector('.bio').classList.add('show'), 100);
-    setTimeout(() => document.querySelector('.contact').classList.add('show'), 400);
+    /* Texte d'information : lettres qui glissent depuis le bas, de gauche à droite, ligne après ligne */
+    (function () {
+      const SPREAD = 1.0;    // durée (s) du balayage gauche → droite sur toute la largeur de l'écran
+      const blocks = [...document.querySelectorAll('.info-text')];
+      const chars = [];
+
+      // Découpe récursivement les nœuds texte en mots (insécables) puis en lettres
+      function split(node) {
+        [...node.childNodes].forEach(child => {
+          if (child.nodeType === 3) {
+            const frag = document.createDocumentFragment();
+            child.textContent.split(/(\s+)/).forEach(part => {
+              if (!part) return;
+              if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(' ')); return; }
+              const word = document.createElement('span');
+              word.className = 'word';
+              for (const ch of part) {
+                const c = document.createElement('span');
+                c.className = 'char';
+                c.setAttribute('aria-hidden', 'true');
+                const ci = document.createElement('span');
+                ci.className = 'ci';
+                ci.textContent = ch;
+                c.appendChild(ci);
+                word.appendChild(c);
+                chars.push(c);
+              }
+              frag.appendChild(word);
+            });
+            child.replaceWith(frag);
+          } else if (child.nodeType === 1 && child.tagName !== 'BR') {
+            split(child);
+          }
+        });
+      }
+
+      blocks.forEach(b => {
+        b.setAttribute('aria-label', b.textContent.replace(/\s+/g, ' ').trim());
+        split(b);
+      });
+
+      function play() {
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        const w = window.innerWidth || 1;
+        // Même délai pour toutes les lignes : il ne dépend que de la position horizontale
+        chars.forEach(c => {
+          const x = Math.max(0, Math.min(1, c.getBoundingClientRect().left / w));
+          c.firstChild.style.transitionDelay = (x * SPREAD).toFixed(3) + 's';
+        });
+        requestAnimationFrame(() => chars.forEach(c => c.classList.add('in')));
+        // Fin de l'animation : on retire les masques
+        setTimeout(() => blocks.forEach(b => b.classList.add('done')), (SPREAD + 1.1 + 0.2) * 1000);
+      }
+
+      document.fonts.ready.then(() => requestAnimationFrame(play));
+    })();
   </script>
 
 </body>

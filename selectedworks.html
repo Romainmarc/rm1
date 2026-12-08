@@ -92,54 +92,51 @@
     }
 
     .work-title {
-  font-size: clamp(36px, 1.4vw, 96px);
-  font-weight: 400;
-  color: #1A1A1A;
-  text-decoration: none;
-  line-height: 1.05em;
-  cursor: pointer;
-  white-space: nowrap;
-  display: block;
-  text-align: center;
-  opacity: 0;
-  transform: translateY(14px);
-  letter-spacing: 0em;
-  font-variation-settings: 'wght' 400, 'SRFS' 0, 'STCL' 0;
-  transition: opacity 0.8s ease,
-              transform 1.1s cubic-bezier(0.16, 1, 0.3, 1),
-              font-variation-settings 0.55s cubic-bezier(0.16, 1, 0.3, 1),
-              letter-spacing 0.55s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.work-title.show {
-  opacity: 0.25;
-  transform: translateY(0);
-}
-
-.work-title:hover {
-  opacity: 1;
-  font-variation-settings: 'wght' 400, 'SRFS' 100, 'STCL' 0;
-  letter-spacing: 0.08em;
-}
-
-
-
-    /* ── HOVER IMAGES ── */
-    .hover-img {
-      position: fixed;
-      object-fit: contain;
-      pointer-events: none;
-      opacity: 0;
-      /*transform: scale(0.92);*/
-     /* transition: opacity 0.3s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);*/
-     /* z-index: 7;*/
-      border-radius: 2px;
-      will-change: opacity, transform;
+      font-size: clamp(36px, 1.4vw, 96px);
+      font-weight: 400;
+      color: #1A1A1A;
+      text-decoration: none;
+      line-height: 1.05em;
+      cursor: pointer;
+      white-space: nowrap;
+      display: block;
+      text-align: center;
+      opacity: 0.25;
+      letter-spacing: 0em;
+      font-variation-settings: 'wght' 400, 'SRFS' 0, 'STCL' 0;
+      transition: opacity 0.3s ease,
+                  font-variation-settings 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+                  letter-spacing 0.55s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
-    .hover-img.visible {
+    .work-title:hover {
       opacity: 1;
-      transform: scale(1);
+      font-variation-settings: 'wght' 400, 'SRFS' 100, 'STCL' 0;
+      letter-spacing: 0.08em;
+    }
+
+    /* Apparition : les lettres entrent par le bas, de gauche à droite, sans fondu.
+       Chaque lettre est son propre masque : elle ne déborde jamais sur les
+       lettres voisines ni sur les autres lignes. */
+    .work-title .char {
+      display: inline-block;
+      clip-path: inset(0);
+    }
+
+    .work-title .ci {
+      display: inline-block;
+      transform: translateY(110%);
+      transition: transform 1.1s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: transform;
+    }
+
+    .work-title .char.in .ci { transform: translateY(0); }
+
+    /* Animation terminée : on retire les masques (accents et survol non coupés) */
+    .work-title.done .char { clip-path: none; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .work-title .ci { transform: none; transition: none; }
     }
 
     /* ══════════════════════════════
@@ -186,43 +183,34 @@
     </nav>
 
     <div class="works">
-      <!-- Each data-images is a comma-separated list of image URLs for that project -->
-                        <a href="diorsans.html" class="work-title"
-        data-images="links/diorsans/diorsans1.png">
-        Dior Sans
-      </a>
-                        <a href="lesplisdureel.html" class="work-title"
-        data-images="links/lesplisdureel/lpdr1.jpg">
-        Les plis du réel
-      </a>
-      <a href="beachclub.html" class="work-title"
-        data-images="links/beachclub/beachclub1.jpg">
-        MF Beach Club
-      </a>
-      <a href="recreationcontemporaine.html" class="work-title"
-        data-images="links/recreationcontemporaine/recreationcontemporaine1.jpg">
-        Re-Création contemporaine
-      </a>
-        <a href="corinthe.html" class="work-title"
-        data-images="links/corinthe/corinthe1.gif">
-        MF Corinthe
-      </a>
-                      <a href="alarecherche.html" class="work-title"
-        data-images="links/alarecherche/alarecherche1.jpg">
-        À la recherche
-      </a>
-      <a href="prad_a.html" class="work-title"
-        data-images="links/prada/IMG_5383.JPG">
-        Prad’a
-      </a>
-        <a href="purplehaze.html" class="work-title"
-        data-images="links/purplehaze/purplehaze1.jpg">
-        Purple Haze/Greek and Georgian
-      </a>
-                <a href="ostensible.html" class="work-title"
-        data-images="links/ostensible/ostensible1.jpg">
-        Ostensible
-      </a>
+                 <a href="arcostudio.html" class="work-title">
+        Arco Studio
+      </a> 
+                        <a href="diorsans.html" class="work-title">
+          Dior Sans
+        </a>
+                            <a href="alarecherche.html" class="work-title">
+          À la recherche
+        </a>
+                  <a href="recreationcontemporaine.html" class="work-title">
+          Re-Création contemporaine
+        </a>
+        <a href="beachclub.html" class="work-title">
+          MF Beach Club
+        </a>
+                  <a href="corinthe.html" class="work-title">
+          MF Corinthe
+        </a>
+         <a href="lesplisdureel.html" class="work-title">
+          Les plis du réel
+        </a>
+      <!-- ──<a href="purplehaze.html" class="work-title">
+          Purple Haze/Greek and Georgian
+        </a>── -->
+        <a href="ostensible.html" class="work-title">
+          Ostensible
+        </a>
+
         
     </div>
 
@@ -233,104 +221,48 @@
   </div>
 
   <script>
-    
+    /* ── APPARITION DES TITRES ──
+       Les lettres entrent par le bas, sans fondu, de gauche à droite : celles de gauche
+       arrivent d'abord, celles de droite ensuite, tous les titres en même temps. */
+    (function () {
+      const START  = 0.1;    // délai avant la première lettre (s)
+      const SPREAD = 1.0;    // durée (s) du balayage gauche → droite sur toute la largeur
 
-    /* ── STAGGERED FADE IN ── */
-    document.fonts.ready.then(() => {
-      document.querySelectorAll('.work-title').forEach((el, i) => {
-        setTimeout(() => el.classList.add('show'), 100 + i * 120);
-      });
-    });
-
-    /* ── HOVER IMAGE PER TITLE ── */
-    function rand(min, max) { return Math.random() * (max - min) + min; }
-
-    // Pas d'images au survol sur les écrans tactiles (pas de hover)
-    const canHover = window.matchMedia('(hover: hover)').matches;
-
-    // Pre-create one img element per image URL across all projects
-    const imgCache = {};
-
-    document.querySelectorAll('.work-title').forEach(title => {
-      if (!canHover) return;
-
-      const srcs = title.dataset.images.split(',').map(s => s.trim());
-      const pool = [];
-      let visible = [];
-
-      srcs.forEach(src => {
-        if (!imgCache[src]) {
-          const img = document.createElement('img');
-          img.className = 'hover-img';
-          img.src = src;
-          document.body.appendChild(img);
-          imgCache[src] = img;
+      function split(el) {
+        const text = el.textContent.trim().replace(/\s+/g, ' ');
+        el.setAttribute('aria-label', text);
+        el.textContent = '';
+        const chars = [];
+        for (const ch of text) {
+          if (ch === ' ') { el.appendChild(document.createTextNode(' ')); continue; }
+          const box = document.createElement('span');
+          box.className = 'char';
+          box.setAttribute('aria-hidden', 'true');
+          const inner = document.createElement('span');
+          inner.className = 'ci';
+          inner.textContent = ch;
+          box.appendChild(inner);
+          el.appendChild(box);
+          chars.push({ box, inner });
         }
-        pool.push(imgCache[src]);
-      });
-
-      // Place l'image à sa résolution native (en la réduisant seulement
-      // si elle dépasse la fenêtre, pour qu'elle reste visible à l'écran)
-      function placeAtNativeSize(img) {
-        const naturalW = img.naturalWidth  || 400;
-        const naturalH = img.naturalHeight || 400;
-
-        const margin = 40;
-        const maxW = window.innerWidth  - margin * 2;
-        const maxH = window.innerHeight - margin * 2;
-
-        const sizeFactor = 0.25; // 1 = taille native, 0.5 = deux fois plus petit, etc.
-
-        let scale = sizeFactor;
-        if (naturalW * scale > maxW || naturalH * scale > maxH) {
-          scale = Math.min(maxW / naturalW, maxH / naturalH);
-        }
-
-        const w = naturalW * scale;
-        const h = naturalH * scale;
-
-        img.style.width  = w + 'px';
-        img.style.height = h + 'px';
-        img.style.left = rand(margin, window.innerWidth  - w - margin) + 'px';
-        img.style.top  = rand(margin, window.innerHeight - h - margin) + 'px';
+        return chars;
       }
 
-      function revealImg(img) {
-        placeAtNativeSize(img);
-        img.classList.add('visible');
-        visible.push(img);
-      }
+      const titles = [...document.querySelectorAll('.work-title')];
+      const rows = titles.map(split);
 
-      function showNext() {
-        const available = pool.filter(img => !img.classList.contains('visible'));
-        if (!available.length) return;
-        const img = available[Math.floor(Math.random() * available.length)];
-        if (visible.length >= 2) {
-          const oldest = visible.shift();
-          oldest.classList.remove('visible');
-        }
+      document.fonts.ready.then(() => requestAnimationFrame(() => {
+        const w = window.innerWidth || 1;
+        rows.forEach(chars => chars.forEach(({ box, inner }) => {
+          const x = Math.max(0, Math.min(1, box.getBoundingClientRect().left / w));
+          inner.style.transitionDelay = (START + x * SPREAD).toFixed(3) + 's';
+        }));
+        requestAnimationFrame(() => rows.forEach(chars => chars.forEach(({ box }) => box.classList.add('in'))));
 
-        // Attend que l'image soit chargée pour connaître ses dimensions réelles
-        if (img.complete && img.naturalWidth) {
-          revealImg(img);
-        } else {
-          img.addEventListener('load', () => revealImg(img), { once: true });
-        }
-      }
-
-      function hideAll() {
-        pool.forEach(img => img.classList.remove('visible'));
-        visible = [];
-      }
-
-      title.addEventListener('mouseenter', () => {
-        showNext();
-      });
-
-      title.addEventListener('mouseleave', () => {
-        hideAll();
-      });
-    });
+        // Fin de l'animation (dernier délai + durée de la transition) : on retire les masques
+        setTimeout(() => titles.forEach(t => t.classList.add('done')), (START + SPREAD + 1.1 + 0.2) * 1000);
+      }));
+    })();
   </script>
 
 </body>

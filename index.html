@@ -131,7 +131,7 @@
       pointer-events: none;
     }
 
-    .tagline span {
+    .tagline > span {
       display: block;
       font-size: 100px;
       color: #B0B0B0;
@@ -190,19 +190,12 @@
       white-space: nowrap;
       display: block;
       text-align: center;
-      opacity: 0;
-      transform: translateY(14px);
+      opacity: 0.25;
       letter-spacing: 0em;
       font-variation-settings: 'wght' 400, 'SRFS' 0, 'STCL' 0;
-      transition: opacity 0.8s ease,
-                  transform 1.1s cubic-bezier(0.16, 1, 0.3, 1),
+      transition: opacity 0.3s ease,
                   font-variation-settings 0.55s cubic-bezier(0.16, 1, 0.3, 1),
                   letter-spacing 0.55s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    .work-title.show {
-      opacity: 0.25;
-      transform: translateY(0);
     }
 
     .work-title:hover {
@@ -211,20 +204,28 @@
       letter-spacing: 0.08em;
     }
 
-    /* ── HOVER IMAGES ── */
-    .hover-img {
-      position: fixed;
-      object-fit: contain;
-      pointer-events: none;
-      opacity: 0;
-      border-radius: 2px;
-      will-change: opacity, transform;
-      z-index: 1;
+    /* Apparition : les lettres entrent par le bas, de gauche à droite, sans fondu.
+       Chaque lettre est son propre masque : elle ne déborde jamais sur les
+       lettres voisines ni sur les autres lignes. */
+    .work-title .char {
+      display: inline-block;
+      clip-path: inset(0);
     }
 
-    .hover-img.visible {
-      opacity: 1;
-      transform: scale(1);
+    .work-title .ci {
+      display: inline-block;
+      transform: translateY(110%);
+      transition: transform 1.1s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: transform;
+    }
+
+    .work-title .char.in .ci { transform: translateY(0); }
+
+    /* Animation terminée : on retire les masques (accents et survol non coupés) */
+    .work-title.done .char { clip-path: none; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .work-title .ci { transform: none; transition: none; }
     }
 
     /* ══════════════════════════════
@@ -274,18 +275,79 @@
       opacity: 1;
     }
 
-    /* ── FADE IN ANIMATION ── */
-    .bio,
-    .contact {
+    /* ══════════════════════════════
+       ANIMATION D'APPARITION DES TEXTES
+       Fondu + léger slide-in par le bas, de gauche à droite
+    ══════════════════════════════ */
+    .char {
+      display: inline-block;
       opacity: 0;
-      transform: translateY(100px);
-      transition: opacity 4s ease, transform 2s cubic-bezier(0.16, 1, 0.3, 1);
+      transform: translateY(var(--rise, 0.6em));
+      transition: opacity 0.9s ease,
+                  transform 1.1s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: opacity, transform;
     }
 
-    .bio.show,
-    .contact.show {
+    .tagline .char { --rise: 0.25em; }
+
+    .char.in {
       opacity: 1;
       transform: translateY(0);
+    }
+
+    /* Header : pas de fondu — les lettres glissent depuis le bas, masquées par la ligne du texte */
+    .nav-logo,
+    .nav-link {
+      display: inline-block;
+      overflow: hidden;
+      vertical-align: top;
+      line-height: 1.3;
+    }
+
+    .nav-logo .char,
+    .nav-link .char {
+      opacity: 1;
+      transform: translateY(110%);
+      transition: transform 1.1s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .nav-logo .char.in,
+    .nav-link .char.in {
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .char,
+      .nav-logo .char,
+      .nav-link .char { opacity: 1; transform: none; transition: none; }
+    }
+
+    /* ══════════════════════════════
+       INFORMATION — apparition du texte (biographie + contact)
+       Les lettres entrent par le bas avec un léger fondu ; chacune est son propre
+       masque, retiré à la fin de l'animation.
+    ══════════════════════════════ */
+    .word { display: inline-block; white-space: nowrap; }
+
+    .ich {
+      display: inline-block;
+      clip-path: inset(0);
+    }
+
+    .ici {
+      display: inline-block;
+      opacity: 0;
+      transform: translateY(110%);
+      transition: transform 1.1s cubic-bezier(0.16, 1, 0.3, 1),
+                  opacity 0.6s ease;
+      will-change: transform, opacity;
+    }
+
+    .ich.in .ici { opacity: 1; transform: translateY(0); }
+    .info-text.done .ich { clip-path: none; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .ici { opacity: 1; transform: none; transition: none; }
     }
 
     /* ══════════════════════════════
@@ -369,44 +431,33 @@
     <section id="selected-works-section" class="snap-section">
 
       <div class="works">
-        <!-- Each data-images is a comma-separated list of image URLs for that project -->
-        <a href="diorsans.html" class="work-title"
-          data-images="links/diorsans/diorsans1.png">
+                                          <a href="diorsans.html" class="work-title">
           Dior Sans
         </a>
-        <a href="lesplisdureel.html" class="work-title"
-          data-images="links/lesplisdureel/lpdr1.jpg">
-          Les plis du réel
-        </a>
-        <a href="beachclub.html" class="work-title"
-          data-images="links/beachclub/beachclub1.jpg">
-          MF Beach Club
-        </a>
-        <a href="recreationcontemporaine.html" class="work-title"
-          data-images="links/recreationcontemporaine/recreationcontemporaine1.jpg">
-          Re-Création contemporaine
-        </a>
-        <a href="corinthe.html" class="work-title"
-          data-images="links/corinthe/corinthe1.gif">
-          MF Corinthe
-        </a>
-                  <a href="alarecherche.html" class="work-title"
-          data-images="links/alarecherche/alarecherche1.jpg">
+                            <a href="alarecherche.html" class="work-title">
           À la recherche
         </a>
-        <a href="prad_a.html" class="work-title"
-          data-images="links/prada/IMG_5383.JPG">
-          Prad’a
+         <a href="arcostudio.html" class="work-title">
+        Arco Studio
+      </a> 
+                  <a href="recreationcontemporaine.html" class="work-title">
+          Re-Création contemporaine
         </a>
-        <a href="purplehaze.html" class="work-title"
-          data-images="links/purplehaze/purplehaze1.jpg">
+        <a href="beachclub.html" class="work-title">
+          MF Beach Club
+        </a>
+                  <a href="corinthe.html" class="work-title">
+          MF Corinthe
+        </a>
+         <a href="lesplisdureel.html" class="work-title">
+          Les plis du réel
+        </a>
+      <!-- ──<a href="purplehaze.html" class="work-title">
           Purple Haze/Greek and Georgian
-        </a>
-        <a href="ostensible.html" class="work-title"
-          data-images="links/ostensible/ostensible1.jpg">
+        </a>── -->
+        <a href="ostensible.html" class="work-title">
           Ostensible
         </a>
-
       </div>
 
     </section>
@@ -415,11 +466,11 @@
     <section id="information-section" class="snap-section">
 
       <div class="content">
-        <p class="bio">Paris-based graphic designer, I collaborate to develop distinctive visual identities and creative systems. From initial concept and strategic thinking to art direction and final execution, I take a holistic approach to design, combining a strong sensitivity to typography, visual language, and detail with a clear understanding of each project’s objectives.<br><br>
+        <p class="bio info-text">Paris-based graphic designer, I collaborate to develop distinctive visual identities and creative systems. From initial concept and strategic thinking to art direction and final execution, I take a holistic approach to design, combining a strong sensitivity to typography, visual language, and detail with a clear understanding of each project’s objectives.<br><br>
 
 Co-founder of Milletype Foundry, an independent type foundry established with Corentin Echivard, focusing on contemporary type design and bespoke typographic solutions.
 <br><br>Slanted Support independent type II, 2025<br>Type01 #10, 2025<br>Puces Typos #15, 2024<br>Speaker at By Machine of loving grace<br>Featured online on Étapes<br>Featured online on Ephemerides.Fun</p>
-        <div class="contact">
+        <div class="contact info-text">
           <a href="tel:0638697719">+33(0)6.31.41.14.65</a><br>
           <a href="mailto:hello@romainmarc.fr">hello@romainmarc.fr</a><br>
           <span>Paris</span>
@@ -449,8 +500,8 @@ Co-founder of Milletype Foundry, an independent type foundry established with Co
     function revealInfoContent() {
       if (infoRevealed) return;
       infoRevealed = true;
-      setTimeout(() => document.querySelector('.bio').classList.add('show'), 100);
-      setTimeout(() => document.querySelector('.contact').classList.add('show'), 400);
+      if (window.playInfoTagline) window.playInfoTagline();
+      if (window.playInfoText) window.playInfoText();
     }
 
     function goTo(state) {
@@ -467,6 +518,7 @@ Co-founder of Milletype Foundry, an independent type foundry established with Co
         nav.classList.add('fixed-top');
       }
 
+      if (state === 'works' && window.playWorks) window.playWorks();
       if (state === 'info') revealInfoContent();
     }
 
@@ -484,12 +536,25 @@ Co-founder of Milletype Foundry, an independent type foundry established with Co
        ACCUEIL — tagline + scatter images
     ══════════════════════════════ */
     (function () {
-      /* ── TAGLINE FIT (toutes les sections) ── */
+      /* ── TAGLINE FIT (toutes les sections) ──
+         Le texte occupe toute la largeur : on mesure la largeur réelle des lettres
+         (sans le padding) pour qu'elles aillent de la marge gauche (20px) à la marge droite (20px). */
       function fitTaglines() {
-        document.querySelectorAll('.tagline span').forEach(span => {
-          const available = window.innerWidth - 20;
+        document.querySelectorAll('.tagline > span').forEach(span => {
+          const available = window.innerWidth - 40;
+          const measure = () => {
+            const chars = span.querySelectorAll('.char');
+            if (chars.length) {
+              return chars[chars.length - 1].getBoundingClientRect().right
+                   - chars[0].getBoundingClientRect().left;
+            }
+            return span.scrollWidth - 20;   // avant le découpage en lettres
+          };
           span.style.fontSize = '200px';
-          span.style.fontSize = (200 * available / span.scrollWidth) + 'px';
+          span.style.fontSize = (200 * available / measure()) + 'px';
+          // 2e passe : corrige l'arrondi des polices
+          const size = parseFloat(span.style.fontSize);
+          span.style.fontSize = (size * available / measure()) + 'px';
         });
       }
 
@@ -609,100 +674,216 @@ Co-founder of Milletype Foundry, an independent type foundry established with Co
 
   <script>
     /* ══════════════════════════════
-       SELECTED WORKS — fade-in + hover images
+       APPARITION DES TEXTES — fondu + slide-in par le bas, de gauche à droite
+       « ROMAIN MARC », « SELECTED WORKS », « INFORMATION » et « GRAPHIC & TYPE DESIGN »
     ══════════════════════════════ */
     (function () {
-      /* ── STAGGERED FADE IN ── */
-      document.fonts.ready.then(() => {
-        document.querySelectorAll('.work-title').forEach((el, i) => {
-          setTimeout(() => el.classList.add('show'), 100 + i * 120);
+      const SPREAD = 1.4;   // durée (s) du balayage gauche → droite sur toute la largeur
+      const START  = 0.15;  // délai avant la première lettre (s)
+      const NAV_SWEEP = 0.5; // durée (s) du balayage gauche → droite à l'intérieur de chaque texte du header
+
+      // Découpe un texte en lettres animables (le texte reste lisible pour les lecteurs d'écran)
+      function split(el) {
+        const text = el.textContent.trim();
+        el.setAttribute('aria-label', text);
+        el.textContent = '';
+        const chars = [];
+        for (const ch of text) {
+          if (ch === ' ') { el.appendChild(document.createTextNode(' ')); continue; }
+          const span = document.createElement('span');
+          span.className = 'char';
+          span.setAttribute('aria-hidden', 'true');
+          span.textContent = ch;
+          el.appendChild(span);
+          chars.push(span);
+        }
+        return chars;
+      }
+
+      // Lance l'apparition : plus une lettre est à droite, plus elle arrive tard
+      function play(chars, base) {
+        const w = window.innerWidth || 1;
+        chars.forEach(c => {
+          const x = c.getBoundingClientRect().left;
+          c.style.transitionDelay = (base + Math.max(0, Math.min(1, x / w)) * SPREAD).toFixed(3) + 's';
         });
+        requestAnimationFrame(() => chars.forEach(c => c.classList.add('in')));
+      }
+
+      // Chaque texte du header garde son balayage interne, mais les trois démarrent ensemble
+      const navGroups = ['nav-logo', 'selected-works', 'nav-information']
+        .map(id => split(document.getElementById(id)));
+
+      const taglines = [...document.querySelectorAll('.tagline > span')].map(split);
+      const homeTagline = taglines[0] || [];
+      const infoTagline = taglines[1] || [];
+
+      document.fonts.ready.then(() => requestAnimationFrame(() => {
+        // Header : « ROMAIN MARC », « SELECTED WORKS » et « INFORMATION » se révèlent en même temps
+        navGroups.forEach(chars => {
+          chars.forEach((c, i) => {
+            c.style.transitionDelay = (START + (i / Math.max(1, chars.length - 1)) * NAV_SWEEP).toFixed(3) + 's';
+          });
+          requestAnimationFrame(() => chars.forEach(c => c.classList.add('in')));
+        });
+        // Tagline de l'accueil : vague de gauche à droite sur toute la largeur
+        play(homeTagline, START);
+      }));
+
+      // Tagline de la section Information : au premier affichage de la section
+      let played = false;
+      window.playInfoTagline = () => {
+        if (played) return;
+        played = true;
+        setTimeout(() => play(infoTagline, 0), 300);
+      };
+    })();
+  </script>
+
+  <script>
+    /* ══════════════════════════════
+       SELECTED WORKS — apparition des titres
+       Les lettres entrent par le bas, sans fondu, de gauche à droite : celles de gauche
+       arrivent d'abord, celles de droite ensuite. Jouée une fois le défilement automatique terminé.
+    ══════════════════════════════ */
+    (function () {
+      const SPREAD = 1.0;      // durée (s) du balayage gauche → droite sur toute la largeur
+      const FALLBACK = 1200;   // sécurité (ms) si l'événement de fin de glissement n'arrive pas
+
+      function split(el) {
+        const text = el.textContent.trim().replace(/\s+/g, ' ');
+        el.setAttribute('aria-label', text);
+        el.textContent = '';
+        const chars = [];
+        for (const ch of text) {
+          if (ch === ' ') { el.appendChild(document.createTextNode(' ')); continue; }
+          const box = document.createElement('span');
+          box.className = 'char';
+          box.setAttribute('aria-hidden', 'true');
+          const inner = document.createElement('span');
+          inner.className = 'ci';
+          inner.textContent = ch;
+          box.appendChild(inner);
+          el.appendChild(box);
+          chars.push({ box, inner });
+        }
+        return chars;
+      }
+
+      const titles = [...document.querySelectorAll('.work-title')];
+      const rows = titles.map(split);
+
+      function reveal() {
+        const w = window.innerWidth || 1;
+        rows.forEach(chars => chars.forEach(({ box, inner }) => {
+          const x = Math.max(0, Math.min(1, box.getBoundingClientRect().left / w));
+          inner.style.transitionDelay = (x * SPREAD).toFixed(3) + 's';
+        }));
+        requestAnimationFrame(() => rows.forEach(chars => chars.forEach(({ box }) => box.classList.add('in'))));
+        // Fin de l'animation : on retire les masques
+        setTimeout(() => titles.forEach(t => t.classList.add('done')), (SPREAD + 1.1 + 0.2) * 1000);
+      }
+
+      // Se lance une fois le défilement automatique de la page terminé
+      let played = false;
+      window.playWorks = () => {
+        if (played) return;
+        played = true;
+
+        const wrapperEl = document.getElementById('wrapper');
+        let fired = false;
+        const go = () => {
+          if (fired) return;
+          fired = true;
+          wrapperEl.removeEventListener('transitionend', onEnd);
+          reveal();
+        };
+        const onEnd = (e) => {
+          if (e.target === wrapperEl && e.propertyName === 'transform') go();
+        };
+        wrapperEl.addEventListener('transitionend', onEnd);
+        setTimeout(go, FALLBACK);
+      };
+    })();
+  </script>
+
+  <script>
+    /* ══════════════════════════════
+       INFORMATION — apparition de la biographie et du contact
+       Les lettres entrent par le bas, avec un léger fondu, en balayage de gauche à droite
+       sur toute la largeur. Jouée une fois la section Information arrivée à l'écran.
+    ══════════════════════════════ */
+    (function () {
+      const SPREAD = 1.0;      // durée (s) du balayage gauche → droite sur toute la largeur
+      const FALLBACK = 1200;   // sécurité (ms) si l'événement de fin de glissement n'arrive pas
+
+      const blocks = [...document.querySelectorAll('.info-text')];
+      const chars = [];
+
+      // Découpe récursivement les nœuds texte en mots (insécables) puis en lettres
+      function split(node) {
+        [...node.childNodes].forEach(child => {
+          if (child.nodeType === 3) {
+            const frag = document.createDocumentFragment();
+            child.textContent.split(/(\s+)/).forEach(part => {
+              if (!part) return;
+              if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(' ')); return; }
+              const word = document.createElement('span');
+              word.className = 'word';
+              for (const ch of part) {
+                const box = document.createElement('span');
+                box.className = 'ich';
+                box.setAttribute('aria-hidden', 'true');
+                const inner = document.createElement('span');
+                inner.className = 'ici';
+                inner.textContent = ch;
+                box.appendChild(inner);
+                word.appendChild(box);
+                chars.push({ box, inner });
+              }
+              frag.appendChild(word);
+            });
+            child.replaceWith(frag);
+          } else if (child.nodeType === 1 && child.tagName !== 'BR') {
+            split(child);
+          }
+        });
+      }
+
+      blocks.forEach(b => {
+        b.setAttribute('aria-label', b.textContent.replace(/\s+/g, ' ').trim());
+        split(b);
       });
 
-      /* ── HOVER IMAGE PER TITLE ── */
-      function rand(min, max) { return Math.random() * (max - min) + min; }
-
-      const imgCache = {};
-
-      document.querySelectorAll('.work-title').forEach(title => {
-        if (!canHover) return;
-
-        const srcs = title.dataset.images.split(',').map(s => s.trim());
-        const pool = [];
-        let visible = [];
-
-        srcs.forEach(src => {
-          if (!imgCache[src]) {
-            const img = document.createElement('img');
-            img.className = 'hover-img';
-            img.src = src;
-            document.body.appendChild(img);
-            imgCache[src] = img;
-          }
-          pool.push(imgCache[src]);
+      function reveal() {
+        const w = window.innerWidth || 1;
+        // Le délai ne dépend que de la position horizontale : toutes les lignes démarrent ensemble
+        chars.forEach(({ box, inner }) => {
+          const x = Math.max(0, Math.min(1, box.getBoundingClientRect().left / w));
+          inner.style.transitionDelay = (x * SPREAD).toFixed(3) + 's';
         });
+        requestAnimationFrame(() => chars.forEach(({ box }) => box.classList.add('in')));
+        setTimeout(() => blocks.forEach(b => b.classList.add('done')), (SPREAD + 1.1 + 0.2) * 1000);
+      }
 
-        function placeAtNativeSize(img) {
-          const naturalW = img.naturalWidth  || 400;
-          const naturalH = img.naturalHeight || 400;
-
-          // Match the same viewport-based sizing as the "Selected Works" hover:
-          // image height is limited to 50% of the viewport, with a 20px margin.
-          const margin = 20;
-          const availH = Math.max(1, window.innerHeight * 0.5 - margin * 2);
-          const availW = Math.max(1, window.innerWidth - margin * 2);
-
-          let scale = availH / naturalH;
-          let w = naturalW * scale;
-          let h = naturalH * scale;
-
-          if (w > availW) {
-            scale = availW / naturalW;
-            w = naturalW * scale;
-            h = naturalH * scale;
-          }
-
-          img.style.width  = w + 'px';
-          img.style.height = h + 'px';
-          img.style.left = rand(margin, window.innerWidth - w - margin) + 'px';
-          img.style.top = rand(margin, window.innerHeight - h - margin) + 'px';
-        }
-
-        function revealImg(img) {
-          placeAtNativeSize(img);
-          img.classList.add('visible');
-          visible.push(img);
-        }
-
-        function showNext() {
-          const available = pool.filter(img => !img.classList.contains('visible'));
-          if (!available.length) return;
-          const img = available[Math.floor(Math.random() * available.length)];
-          if (visible.length >= 2) {
-            const oldest = visible.shift();
-            oldest.classList.remove('visible');
-          }
-
-          if (img.complete && img.naturalWidth) {
-            revealImg(img);
-          } else {
-            img.addEventListener('load', () => revealImg(img), { once: true });
-          }
-        }
-
-        function hideAll() {
-          pool.forEach(img => img.classList.remove('visible'));
-          visible = [];
-        }
-
-        title.addEventListener('mouseenter', () => {
-          showNext();
-        });
-
-        title.addEventListener('mouseleave', () => {
-          hideAll();
-        });
-      });
+      let played = false;
+      window.playInfoText = () => {
+        if (played) return;
+        played = true;
+        const wrapperEl = document.getElementById('wrapper');
+        let fired = false;
+        const go = () => {
+          if (fired) return;
+          fired = true;
+          wrapperEl.removeEventListener('transitionend', onEnd);
+          reveal();
+        };
+        const onEnd = (e) => {
+          if (e.target === wrapperEl && e.propertyName === 'transform') go();
+        };
+        wrapperEl.addEventListener('transitionend', onEnd);
+        setTimeout(go, FALLBACK);
+      };
     })();
   </script>
 

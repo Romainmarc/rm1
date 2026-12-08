@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Romain Marc - arco studio</title>
+
+  <style>
+    @font-face {
+  font-family: 'MFBeachClub';
+  src: url('fonts/MFBeachClubVF.ttf') format('truetype');
+  font-weight: 100 700;
+  font-style: normal;
+}
+
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      height: 100%;
+      background: #ededed;
+      font-family: 'MFBeachClub', sans-serif;
+      color: #1A1A1A;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      padding: 0 28px;
+      z-index: 100;
+      pointer-events: none;
+    }
+
+    .nav-logo {
+      font-size: 15px;
+      letter-spacing: 0;
+      color: #1A1A1A;
+      text-decoration: none;
+      text-transform: uppercase;
+      pointer-events: all;
+    }
+
+    .nav-center {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      pointer-events: all;
+    }
+
+    .nav-right {
+      margin-left: auto;
+      pointer-events: all;
+    }
+
+    .nav-link {
+      font-size: 15px;
+      letter-spacing: 0;
+      color: #888;
+      text-decoration: none;
+      text-transform: uppercase;
+      transition: opacity 0.2s ease;
+    }
+
+    .nav-link:hover { opacity: 0.5; }
+
+    /* ── VERTICAL SCROLL ── */
+    .v-scroll {
+      height: 100vh;
+      overflow-y: scroll;
+      scroll-behavior: smooth;
+    }
+
+    /* ══════════════════════════════
+       SECTION 1 — TITLE
+    ══════════════════════════════ */
+  #s-title {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #ffffff;
+}
+
+/* Animated logo */
+.project-title {
+  width: min(78vw, 1100px);
+  line-height: 0;
+  color: #1A1A1A;
+}
+
+.project-title svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+    /* Section d'ouverture fixe : le reste de la page défile par-dessus */
+    #s-title {
+      position: sticky;
+      top: 0;
+      z-index: 0;
+    }
+
+    #s-meta, #s-grid, #s-video, #s-footer {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ══════════════════════════════
+       SECTION 2 — META
+    ══════════════════════════════ */
+    #s-meta {
+      background: #ededed;
+      padding: 28px 20px 200px;
+    }
+
+    .meta-row {
+      display: grid;
+      grid-template-columns: 25vw 25vw 1fr;
+    }
+
+    .meta-label {
+      font-size: 15px;
+      letter-spacing: 0em;
+      color: #999;
+    }
+
+    .meta-desc {
+      font-size: 15px;
+      color: #555;
+      line-height: 1;
+      max-width: 900px;
+    }
+
+    /* ══════════════════════════════
+       SECTION 3 — IMAGE GRID
+    ══════════════════════════════ */
+    #s-grid {
+      background: #ffffff;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .grid-row {
+      display: grid;
+      gap: 12px;
+      width: 100%;
+    }
+
+    .grid-row.col-1     { grid-template-columns: 1fr; }
+    .grid-row.col-2     { grid-template-columns: 1fr 1fr; }
+    .grid-row.col-2-asym { grid-template-columns: 2fr 1fr; }
+    .grid-row.col-3     { grid-template-columns: 1fr 1fr 1fr; }
+    .grid-row.col-1-2stack { grid-template-columns: 2fr 1fr; }
+
+    .stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .stack .grid-img { flex: 1; }
+
+    .grid-img {
+      width: 100%;
+      object-fit: cover;
+      display: block;
+      background: #000000;
+        border-radius: 8px;
+    }
+
+    .video-fit { object-fit: contain; background: #000000; }
+
+    .col-1      .grid-img { height: 100vh; }
+    .col-2      .grid-img { height: 100vh; }
+    .col-2-asym .grid-img { height: 65vh; }
+    .col-3      .grid-img { height: 50vh; }
+    .col-1-2stack .grid-img { height: 65vh; }
+    .col-1-2stack .stack .grid-img { height: calc((65vh - 12px) / 2); }
+
+    /* ══════════════════════════════
+       VISUEL « RÉFLEXION » — tracés régulateurs derrière le logo
+    ══════════════════════════════ */
+    .reflexion {
+      height: 100vh;
+      background: #000000;
+      border-radius: 8px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .reflexion svg {
+      width: min(78%, 1100px);
+      height: auto;
+      overflow: visible;      /* the guides run beyond the logo */
+    }
+
+    .reflexion-traces path {
+      stroke-width: 0.7;
+      stroke-opacity: 0.32;
+      stroke-dasharray: 1 3;     /* long gap + offset beyond the path: nothing is left at its ends */
+      stroke-dashoffset: 1.05;
+      transition: stroke-dashoffset 1.6s cubic-bezier(0.65, 0, 0.35, 1);
+      transition-delay: calc(var(--i) * 0.07s);
+    }
+
+    .reflexion.is-drawn .reflexion-traces path { stroke-dashoffset: 0; }
+
+    /* The guides erase themselves in the drawing direction, a bit faster than they appeared */
+    .reflexion.is-erased .reflexion-traces path {
+      stroke-dashoffset: -1.05;
+      transition-duration: 1.2s;
+      transition-delay: calc(var(--i) * 0.04s);
+    }
+
+    /* Silent reset between two loops */
+    .reflexion.no-anim .reflexion-traces path { transition: none !important; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reflexion-traces path { transition: none; stroke-dashoffset: 0; }
+    }
+
+    /* ══════════════════════════════
+       SECTION 4 — BLACK / VIDEO
+    ══════════════════════════════ */
+    #s-video {
+  min-height: 100vh;
+  background: #000000;
+  display: flex;
+  align-items: center;
+  overflow-x: scroll;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  gap: 40px;
+  padding: 60px;
+  scrollbar-width: none;
+}
+
+#s-video::-webkit-scrollbar { display: none; }
+
+.video-item {
+  scroll-snap-align: center;
+  flex-shrink: 0;
+  width: 80vw;
+  aspect-ratio: 16 / 9;
+  background: #aaa;
+  border-radius: 2px;
+  object-fit: cover;
+}
+      
+          /* ══════════════════════════════
+       SECTION 5 — FOOTER (Swiss)
+    ══════════════════════════════ */
+    #s-footer {
+      height: 66vh;
+      background: #ffffff;
+      padding: 20px 20px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 25vw 25vw 1fr 1fr;
+      align-items: start;
+    }
+
+    .footer-label {
+      font-size: 15px;
+      letter-spacing: 0.08em;
+      color: #999;
+      text-transform: uppercase;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .footer-link {
+      font-size: 15px;
+      letter-spacing: 0;
+      color: #999;
+      text-decoration: none;
+      transition: opacity 0.2s ease;
+    }
+
+    .footer-link:hover { opacity: 0.5; }
+
+    .footer-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding-top: 12px;
+    }
+
+    .footer-meta span {
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      color: #999;
+      text-transform: uppercase;
+    }
+
+    /* ══════════════════════════════
+       RESPONSIVE — PHONE / SMALL TABLETS
+       Every image block becomes a single column:
+       images stack one below the other.
+    ══════════════════════════════ */
+    @media (max-width: 768px) {
+
+      /* Scroll container matches the visible viewport (mobile browser bars) */
+      .v-scroll { height: 100dvh; }
+
+      /* NAV */
+      nav { padding: 0 16px; }
+      .nav-logo,
+      .nav-link { font-size: 11px; }
+
+      /* TITLE */
+      #s-title { height: 100svh; }
+      .project-title { width: calc(100% - 32px); }
+
+      /* META : stacked in a single column */
+      #s-meta { padding: 20px 16px 80px; }
+      .meta-row {
+        grid-template-columns: 1fr;
+        row-gap: 16px;
+      }
+      .meta-label {
+        font-size: 12px;
+        line-height: 1.2;
+      }
+      .meta-label:empty { display: none; }
+      .meta-desc {
+        font-size: 14px;
+        line-height: 1.25;
+        max-width: none;
+      }
+
+      .reflexion { height: 70svh; }
+      .reflexion svg { width: calc(100% - 32px); }
+
+      /* GRID : every row in 1 column, images stacked */
+      #s-grid { padding: 10px; gap: 10px; }
+
+      .grid-row,
+      .grid-row.col-1,
+      .grid-row.col-2,
+      .grid-row.col-2-asym,
+      .grid-row.col-3,
+      .grid-row.col-1-2stack {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+
+      .stack { gap: 10px; }
+
+      /* Natural image height (no more vh-based heights) */
+      .col-1 .grid-img,
+      .col-2 .grid-img,
+      .col-2-asym .grid-img,
+      .col-3 .grid-img,
+      .col-1-2stack .grid-img,
+      .col-1-2stack .stack .grid-img {
+        height: auto;
+        object-fit: contain;
+      }
+
+      /* VIDEO / PHOTOS : horizontal slider becomes a vertical stack */
+      #s-video {
+        min-height: auto;
+        flex-direction: column;
+        align-items: stretch;
+        overflow-x: visible;
+        scroll-snap-type: none;
+        gap: 10px;
+        padding: 10px;
+      }
+      .video-item {
+        width: 100%;
+        flex-shrink: 1;
+        scroll-snap-align: none;
+      }
+
+      /* FOOTER : free height, 2×2 columns */
+      #s-footer {
+        height: auto;
+        min-height: 66svh;
+        padding: 20px 16px 16px;
+        gap: 60px;
+      }
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+        row-gap: 28px;
+      }
+      .footer-label,
+      .footer-link { font-size: 12px; }
+      .footer-meta {
+        flex-direction: column;
+        gap: 6px;
+      }
+      .footer-meta span { font-size: 10px; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav>
+    <a href="index.html" class="nav-logo">Romain Marc</a>
+    <div class="nav-center">
+      <a href="selectedworks.html" class="nav-link">Selected Works</a>
+    </div>
+    <div class="nav-right">
+      <a href="about.html" class="nav-link">Information</a>
+    </div>
+  </nav>
+
+  <div class="v-scroll">
+
+    <!-- ── 1 : TITLE ── -->
+    <section id="s-title">
+      <h1 class="project-title">
+        <svg id="arco-logo" viewBox="0 -1 871.58 104" role="img" aria-label="Arco Studio" fill="currentColor">
+          <defs></defs>
+          <g class="al-arco"></g>
+          <g class="al-studio"></g>
+        </svg>
+      </h1>
+    </section>
+
+    <!-- ── 2 : META ── -->
+    <section id="s-meta">
+      <div class="meta-row">
+        <span class="meta-label">Graphic and Book design</span>
+        <span class="meta-label">630 pages <br> Cover 250gr/m2 <br> Coated paper 80gr/m2 <br> Glued square back <br> Matte varnish</span>
+        <p class="meta-desc">
+In Search Of tells the fictional story of a person generated by artificial intelligence. The story is read through a series of differents texts, following the ages of life, from birth to death. Mirrors of our lives.
+<br>
+        </p>
+      </div>
+    </section>
+
+    <!-- ── 3 : IMAGE GRID ── -->
+    <section id="s-grid">
+    
+                      <div class="grid-row col-1">
+        <div class="reflexion" aria-label="Arco Studio, tracés régulateurs">
+        <svg viewBox="0 0 871.58 101.58" role="img" aria-label="Arco Studio">
+          <g class="reflexion-traces" fill="none" stroke="#fff">
+            <path d="M-500,1.5H1400" pathLength="1" style="--i:0"/>
+            <path d="M-500,51H1400" pathLength="1" style="--i:12"/>
+            <path d="M-500,100.5H1400" pathLength="1" style="--i:22"/>
+            <path d="M0,-700V800" pathLength="1" style="--i:1"/>
+            <path d="M97.4,-700V800" pathLength="1" style="--i:4"/>
+            <path d="M180.2,-700V800" pathLength="1" style="--i:6"/>
+            <path d="M276.97,-700V800" pathLength="1" style="--i:8"/>
+            <path d="M365.18,-700V800" pathLength="1" style="--i:10"/>
+            <path d="M390,-700V800" pathLength="1" style="--i:13"/>
+            <path d="M468.4,-700V800" pathLength="1" style="--i:15"/>
+            <path d="M565.1,-700V800" pathLength="1" style="--i:17"/>
+            <path d="M663.3,-700V800" pathLength="1" style="--i:19"/>
+            <path d="M757.4,-700V800" pathLength="1" style="--i:21"/>
+            <path d="M871.6,-700V800" pathLength="1" style="--i:23"/>
+            <path d="M259.8,-600L-224.4,700" pathLength="1" style="--i:2"/>
+            <path d="M-179.8,-600L304.4,700" pathLength="1" style="--i:24"/>
+            <path d="M180.2,50.8a50.8,50.8 0 1 1 101.6,0a50.8,50.8 0 1 1 -101.6,0" pathLength="1" style="--i:3"/>
+            <path d="M205.6,50.8a25.4,25.4 0 1 1 50.8,0a25.4,25.4 0 1 1 -50.8,0" pathLength="1" style="--i:5"/>
+            <path d="M154.8,50.8a76.19999999999999,76.19999999999999 0 1 1 152.39999999999998,0a76.19999999999999,76.19999999999999 0 1 1 -152.39999999999998,0" pathLength="1" style="--i:7"/>
+            <path d="M270.28,50.8a50.8,50.8 0 1 1 101.6,0a50.8,50.8 0 1 1 -101.6,0" pathLength="1" style="--i:9"/>
+            <path d="M295.68,50.8a25.4,25.4 0 1 1 50.8,0a25.4,25.4 0 1 1 -50.8,0" pathLength="1" style="--i:11"/>
+            <path d="M244.88,50.8a76.19999999999999,76.19999999999999 0 1 1 152.39999999999998,0a76.19999999999999,76.19999999999999 0 1 1 -152.39999999999998,0" pathLength="1" style="--i:14"/>
+            <path d="M776.61,50.8a50.8,50.8 0 1 1 101.6,0a50.8,50.8 0 1 1 -101.6,0" pathLength="1" style="--i:16"/>
+            <path d="M802.01,50.8a25.4,25.4 0 1 1 50.8,0a25.4,25.4 0 1 1 -50.8,0" pathLength="1" style="--i:18"/>
+            <path d="M751.21,50.8a76.19999999999999,76.19999999999999 0 1 1 152.39999999999998,0a76.19999999999999,76.19999999999999 0 1 1 -152.39999999999998,0" pathLength="1" style="--i:20"/>
+            <path d="M97.3,29.4a32.7,28 0 1 1 65.4,0a32.7,28 0 1 1 -65.4,0" pathLength="1" style="--i:25"/>
+          </g>
+          <g fill="#fff">
+            <path d="M119.08,1.38v10.45h11.37c14.14,0,21.05,5.84,21.05,17.52s-6.92,17.36-21.05,17.36h-33.04v10.45h34.58c14.91,0,30.89-7.07,30.89-27.81,0-17.98-11.68-27.97-32.42-27.97h-11.37ZM146.59,63.62l-10.14,4.3,15.37,33.65,10.3-4.46-15.52-33.5ZM97.41,99.73h11.37v-32.89h-11.37v32.89ZM108.78,11.83V1.38h-11.37v35.96h11.37V11.83Z"/>
+            <path d="M69.61,101.42l10.76-3.69-9.53-25.2-10.76,3.69,9.53,25.2ZM15.06,68.23h50.56v-10.45H15.06v10.45ZM0,97.43l10.76,3.69,9.37-24.89-10.76-3.69L0,97.43ZM18.9,47.02l10.76,3.69,7.99-23.67c.92-2.77,1.84-6.15,2.46-9.22.61,3.07,1.54,6.45,2.46,9.22l7.99,23.67,10.76-3.69L44.41,1.54h-8.61l-16.9,45.49Z"/>
+            <path d="M262.57,80.37l-10.14-4.92c-6.92,12.45-19.82,15.52-27.81,15.52-19.21,0-32.73-14.75-32.73-35.65h-11.68c0,27.05,18.29,46.1,44.41,46.1,16.29,0,31.66-7.99,37.96-21.05ZM251.51,25.82l10.14-5.22C253.81,5.22,237.52,0,224.61,0c-26.12,0-44.41,18.9-44.41,45.95h11.68c0-20.9,13.52-35.5,32.73-35.5,10.76,0,21.05,5.53,26.89,15.37Z"/>
+            <path d="M321.08,101.42c25.97,0,44.1-18.75,44.1-45.49h-11.68c0,20.59-13.37,35.04-32.42,35.04s-32.42-14.45-32.42-35.04h-11.68c0,26.74,18.13,45.49,44.1,45.49ZM276.97,46.25h11.68c0-21.05,13.37-35.81,32.42-35.81s32.42,14.75,32.42,35.81h11.68c0-27.2-18.13-46.25-44.1-46.25s-44.1,19.06-44.1,46.25Z"/>
+            <path d="M442.09,21.24l10.16-3.85c-2.62-11.08-16.62-17.39-30.01-17.39-20.47,0-32.17,9.39-32.17,26.01,0,11.7,7.08,20.93,19.7,25.55l9.39,3.39,9.85,3.54c9.23,3.23,13.39,8.46,13.39,16.31,0,10.77-6.93,16.31-20.93,16.31s-20.78-5.85-22.62-15.39l-11.08,3.23c3.23,13.24,15.08,22.62,32.47,22.62,21.24,0,33.86-10,33.86-27.55,0-11.85-7.08-21.55-19.85-26.16l-11.23-4-9.54-3.39c-7.85-2.77-11.7-7.85-11.7-15.39,0-9.85,6.93-14.62,20.47-14.62,10.77,0,17.08,3.08,19.55,10.77h.31Z"/>
+            <polygon points="502.12 100.04 513.51 100.04 513.51 51.1 513.51 12 547.22 12 547.22 1.54 468.42 1.54 468.42 12 502.12 12 502.12 51.1 502.12 100.04"/>
+            <path d="M604.08,100.81c22.47,0,38.32-15.39,38.32-44.63V.77h-11.39v55.41c0,23.09-11.08,34.17-26.93,34.17s-26.93-11.08-26.93-34.17V.77h-11.39v55.41c0,29.24,15.85,44.63,38.32,44.63Z"/>
+            <path d="M674.65,89.57V12h23.7c17.85,0,30.47,16.01,30.47,38.78s-12.62,38.78-30.47,38.78h-23.7ZM663.26,100.04h35.09c24.78,0,42.17-20.32,42.17-49.25S723.13,1.54,698.35,1.54h-35.09v98.5Z"/>
+            <polygon points="757.37 100.04 768.76 100.04 768.76 51.1 768.76 1.54 757.37 1.54 757.37 51.1 757.37 100.04"/>
+            <path d="M827.41,90.65c-19.39,0-32.94-16.47-32.94-39.86s13.54-39.86,32.94-39.86,32.78,16.47,32.78,39.86-13.54,39.86-32.78,39.86ZM827.41,101.58c26.01,0,44.17-20.93,44.17-50.79S853.42,0,827.41,0s-44.32,20.93-44.32,50.79,18.31,50.79,44.32,50.79Z"/>
+          </g>
+        </svg>
+      </div>
+      </div>
+        
+
+              <div class="grid-row col-2">
+        <img class="grid-img" src="links/arco/arcostudiovisitcardmockup.png" alt="" />
+        <img class="grid-img" src="links/arco/ENVELOPPE.jpg" alt="" />
+      </div>          
+                      <div class="grid-row col-1">
+        <video class="grid-img video-fit" src="links/arco/arco-portfolio-print.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Arco Studio, portfolio print"></video>
+      </div>       
+        
+         <div class="grid-row col-2-asym">
+        <img class="grid-img" src="links/arco/plaquearcostuio.png" alt="" />
+        <img class="grid-img" src="links/arco/ARCOCASQUE.png" alt="" />
+      </div>
+
+        
+    </section>
+      
+      
+      
+       <!-- ── 5 : FOOTER ── -->
+    <footer id="s-footer">
+      <div class="footer-grid">
+        <span class="footer-label">Romain Marc</span>
+        <span class="footer-label">Paris based<br>France </span>
+        <div class="footer-links">
+          <a href="https://milletype.fr/" class="footer-link" target="_blank" rel="noopener">Milletype Foundry</a>
+          <a href="https://www.instagram.com/romainmarc_/" class="footer-link" target="_blank" rel="noopener">Instagram</a>
+          <a href="https://fr.linkedin.com/in/romain-marc-579259190" class="footer-link" target="_blank" rel="noopener">Linkedin</a>
+        </div>
+        <div class="footer-links">
+          <a href="selectedworks.html" class="footer-link">Selected Works</a>
+          <a href="about.html" class="footer-link">Information</a>
+        </div>
+      </div>
+      <div class="footer-meta">
+        <span>Graphic & Type designer </span>
+        <span>All right reserved. ©Romain Marc 2026, Paris</span>
+      </div>
+    </footer>
+
+  </div>
+
+    <script>
+/* ══════════ ARCO STUDIO — logo animation ══════════ */
+(() => {
+  // Timing, in seconds
+  const START = 0.3;
+  const STAGGER = 0.1;     // delay between two letters, left to right
+  const DURATION = 1.1;    // slide of one letter
+  const CUT_PAUSE = 0.3, CUT_STAGGER = 0.07, CUT_DURATION = 0.4;  // closing of the cuts
+
+  // ARCO: the 12 stencil pieces
+  const ARCO = [
+   "M0,97.43l10.76,3.69,9.37-24.89-10.76-3.69L0,97.43Z",
+   "M18.9,47.02l10.76,3.69,7.99-23.67c.92-2.77,1.84-6.15,2.46-9.22.61,3.07,1.54,6.45,2.46,9.22l7.99,23.67,10.76-3.69L44.41,1.54h-8.61l-16.9,45.49Z",
+   "M69.61,101.42l10.76-3.69-9.53-25.2-10.76,3.69,9.53,25.2Z",
+   "M15.06,68.23h50.56v-10.45H15.06v10.45Z",
+   "M97.41,99.73h11.37v-32.89h-11.37v32.89Z",
+   "M108.78,11.83V1.38h-11.37v35.96h11.37V11.83Z",
+   "M119.08,1.38v10.45h11.37c14.14,0,21.05,5.84,21.05,17.52s-6.92,17.36-21.05,17.36h-33.04v10.45h34.58c14.91,0,30.89-7.07,30.89-27.81,0-17.98-11.68-27.97-32.42-27.97h-11.37Z",
+   "M146.59,63.62l-10.14,4.3,15.37,33.65,10.3-4.46-15.52-33.5Z",
+   "M262.57,80.37l-10.14-4.92c-6.92,12.45-19.82,15.52-27.81,15.52-19.21,0-32.73-14.75-32.73-35.65h-11.68c0,27.05,18.29,46.1,44.41,46.1,16.29,0,31.66-7.99,37.96-21.05Z",
+   "M251.51,25.82l10.14-5.22C253.81,5.22,237.52,0,224.61,0c-26.12,0-44.41,18.9-44.41,45.95h11.68c0-20.9,13.52-35.5,32.73-35.5,10.76,0,21.05,5.53,26.89,15.37Z",
+   "M321.08,101.42c25.97,0,44.1-18.75,44.1-45.49h-11.68c0,20.59-13.37,35.04-32.42,35.04s-32.42-14.45-32.42-35.04h-11.68c0,26.74,18.13,45.49,44.1,45.49Z",
+   "M276.97,46.25h11.68c0-21.05,13.37-35.81,32.42-35.81s32.42,14.75,32.42,35.81h11.68c0-27.2-18.13-46.25-44.1-46.25s-44.1,19.06-44.1,46.25Z"
+  ];
+
+  // STUDIO: solid letters + temporary stencil cuts [x, y, width, height, closing axis]
+  const STUDIO = [
+   {d:"M442.09,21.24l10.16-3.85c-2.62-11.08-16.62-17.39-30.01-17.39-20.47,0-32.17,9.39-32.17,26.01,0,11.7,7.08,20.93,19.7,25.55l9.39,3.39,9.85,3.54c9.23,3.23,13.39,8.46,13.39,16.31,0,10.77-6.93,16.31-20.93,16.31s-20.78-5.85-22.62-15.39l-11.08,3.23c3.23,13.24,15.08,22.62,32.47,22.62,21.24,0,33.86-10,33.86-27.55,0-11.85-7.08-21.55-19.85-26.16l-11.23-4-9.54-3.39c-7.85-2.77-11.7-7.85-11.7-15.39,0-9.85,6.93-14.62,20.47-14.62,10.77,0,17.08,3.08,19.55,10.77h.31Z",
+    cuts:[[416.5,-5,10,30,"x"],[416.5,76,10,30,"x"]]},
+   {d:"M502.12,100.04h11.39V12h33.71V1.54h-78.8V12h33.7Z", cuts:[[497,12,22,9.7,"y"]]},
+   {d:"M604.08,100.81c22.47,0,38.32-15.39,38.32-44.63V.77h-11.39v55.41c0,23.09-11.08,34.17-26.93,34.17s-26.93-11.08-26.93-34.17V.77h-11.39v55.41c0,29.24,15.85,44.63,38.32,44.63Z",
+    cuts:[[560,46.25,24,9.7,"y"],[624,46.25,24,9.7,"y"]]},
+   {d:"M674.65,89.57V12h23.7c17.85,0,30.47,16.01,30.47,38.78s-12.62,38.78-30.47,38.78h-23.7ZM663.26,100.04h35.09c24.78,0,42.17-20.32,42.17-49.25S723.13,1.54,698.35,1.54h-35.09v98.5Z",
+    cuts:[[674.65,-2,9.7,16,"x"],[674.65,87,9.7,16,"x"]]},
+   {d:"M757.37,1.54h11.39v98.5h-11.39Z", cuts:[[754,46.25,18,9.7,"y"]]},
+   {d:"M827.41,90.65c-19.39,0-32.94-16.47-32.94-39.86s13.54-39.86,32.94-39.86,32.78,16.47,32.78,39.86-13.54,39.86-32.78,39.86ZM827.41,101.58c26.01,0,44.17-20.93,44.17-50.79S853.42,0,827.41,0s-44.32,20.93-44.32,50.79,18.31,50.79,44.32,50.79Z",
+    cuts:[[822.5,-3,9.7,17,"x"],[822.5,87,9.7,18,"x"]]}
+  ];
+
+  const NS = "http://www.w3.org/2000/svg";
+  const svg = document.getElementById("arco-logo");
+  const defs = svg.querySelector("defs");
+  const arcoGroup = svg.querySelector(".al-arco");
+  const studioGroup = svg.querySelector(".al-studio");
+  const el = (tag, attrs, parent) => {
+    const node = document.createElementNS(NS, tag);
+    for (const k in attrs) node.setAttribute(k, attrs[k]);
+    return parent.appendChild(node);
+  };
+  const set = (node, x, y, width, height) => {
+    node.setAttribute("x", x); node.setAttribute("y", y);
+    node.setAttribute("width", width); node.setAttribute("height", height);
+  };
+  const progress = (t, from, duration) => Math.min(1, Math.max(0, (t - from) / duration));
+  const ease = p => p < .5 ? 4*p*p*p : 1 - Math.pow(-2*p + 2, 3) / 2;
+
+  // One window for the whole logo: every letter slides inside it
+  const frame = el("clipPath", { id: "al-window" }, defs);
+  el("rect", { x: -10, y: -.5, width: 900, height: 102.6 }, frame);
+
+  const LETTER = [0,0,0,0, 1,1,1,1, 2,2, 3,3];   // letter of each ARCO piece: A, R, C, O
+  const arco = [0,1,2,3].map(n => {
+    const windowGroup = el("g", { "clip-path": "url(#al-window)" }, arcoGroup);
+    const slider = el("g", {}, windowGroup);
+    ARCO.forEach((d, i) => { if (LETTER[i] === n) el("path", { d }, slider); });
+    return slider;
+  });
+
+  const studio = STUDIO.map((letter, i) => {
+    const mask = el("mask", { id: "al-cut" + i, maskUnits: "userSpaceOnUse", x: 370, y: -10, width: 530, height: 122 }, defs);
+    el("rect", { x: 370, y: -10, width: 530, height: 122, fill: "#fff" }, mask);
+    const cuts = letter.cuts.map(() => el("rect", { fill: "#000" }, mask));
+    const windowGroup = el("g", { "clip-path": "url(#al-window)" }, studioGroup);
+    const slider = el("g", {}, windowGroup);
+    el("path", { d: letter.d, mask: `url(#al-cut${i})` }, slider);
+    return { slider, cuts, shapes: letter.cuts };
+  });
+
+  const IN_PLACE = START + 9 * STAGGER + DURATION;  // the 10 letters are in place
+  const END = IN_PLACE + CUT_PAUSE + 5 * CUT_STAGGER + CUT_DURATION;
+
+  // Letter n slides in from below (even) or from above (odd)
+  function slide(node, n, t) {
+    const p = ease(progress(t, START + n * STAGGER, DURATION));
+    const side = n % 2 ? -1 : 1;                 // +1 = below, -1 = above
+    node.setAttribute("transform", `translate(0 ${side * 104 * (1 - p)})`);
+    node.style.display = p ? "" : "none";
+  }
+
+  function render(t) {
+    // One wave over the whole logo, left to right: A R C O S T U D I O
+    arco.forEach((slider, n) => slide(slider, n, t));
+    studio.forEach(({ slider, cuts, shapes }, i) => {
+      slide(slider, 4 + i, t);
+      // then the stencil cuts of STUDIO close
+      const open = 1 - ease(progress(t, IN_PLACE + CUT_PAUSE + i * CUT_STAGGER, CUT_DURATION));
+      cuts.forEach((cut, j) => {
+        let [x, y, w, h, axis] = shapes[j];
+        if (axis === "x") { x += w * (1 - open) / 2; w *= open; }
+        else { y += h * (1 - open) / 2; h *= open; }
+        set(cut, x, y, w, h);
+        cut.style.display = open ? "" : "none";
+      });
+    });
+  }
+
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) { render(END); return; }
+
+  // Plays once, then the finished logo stays in place
+  let start;
+  render(0);
+  requestAnimationFrame(function tick(now) {
+    start ??= now;
+    const t = (now - start) / 1000;
+    render(Math.min(t, END));
+    if (t < END) requestAnimationFrame(tick);
+  });
+})();
+    </script>
+    
+    <script>
+    // « Réflexion »: the guides draw themselves, stay, erase themselves, then start again
+    (() => {
+      const visual = document.querySelector(".reflexion");
+      if (!visual) return;
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches) { visual.classList.add("is-drawn"); return; }
+
+      // Timing, in milliseconds
+      const DRAW = 3400;   // all the guides are drawn
+      const HOLD = 2500;   // pause on the full drawing
+      const ERASE = 2300;  // all the guides are erased
+      const GAP = 800;     // empty pause before the next drawing
+
+      let timers = [];
+      const later = (fn, ms) => timers.push(setTimeout(fn, ms));
+
+      function reset() {
+        visual.classList.add("no-anim");
+        visual.classList.remove("is-drawn", "is-erased");
+        void visual.offsetWidth;                 // apply the empty state without animating
+        visual.classList.remove("no-anim");
+      }
+
+      function cycle() {
+        reset();
+        visual.classList.add("is-drawn");
+        later(() => { visual.classList.remove("is-drawn"); visual.classList.add("is-erased"); }, DRAW + HOLD);
+        later(cycle, DRAW + HOLD + ERASE + GAP);
+      }
+
+      // The loop runs only while the visual is on screen
+      new IntersectionObserver(entries => {
+        const visible = entries.some(e => e.isIntersecting);
+        timers.forEach(clearTimeout); timers = [];
+        if (visible) cycle(); else reset();
+      }, { threshold: 0.4 }).observe(visual);
+    })();
+    </script>
+</body>
+</html>

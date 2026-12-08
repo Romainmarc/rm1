@@ -65,7 +65,7 @@
     .nav-link {
       font-size: 15px;
       letter-spacing: 0;
-      color: #888;
+      color: #1A1A1A;
       text-decoration: none;
       text-transform: uppercase;
       transition: opacity 0.2s ease;
@@ -104,10 +104,9 @@
   opacity: 0;
   transform: translateY(14px);
   font-variation-settings: 'wght' 400, 'SRFS' 0, 'STCL' 0;
+  white-space: nowrap;
   transition: opacity 0.8s ease,
-              transform 1.1s cubic-bezier(0.16, 1, 0.3, 1),
-              font-variation-settings 0.55s cubic-bezier(0.16, 1, 0.3, 1),
-              letter-spacing 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+              transform 1.1s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .project-title.show {
@@ -115,10 +114,18 @@
   transform: translateY(0);
 }
 
-.project-title:hover {
-  font-variation-settings: 'wght' 400, 'SRFS' 100, 'STCL' 0;
-  letter-spacing: 0.02em;
-}
+
+    /* Section d'ouverture fixe : le reste de la page défile par-dessus */
+    #s-title {
+      position: sticky;
+      top: 0;
+      z-index: 0;
+    }
+
+    #s-meta, #s-grid, #s-video, #s-footer {
+      position: relative;
+      z-index: 1;
+    }
 
     /* ══════════════════════════════
        SECTION 2 — META
@@ -374,7 +381,7 @@
 
     <!-- ── 1 : TITLE ── -->
     <section id="s-title">
-      <h1 class="project-title">Beach Club</h1>
+      <h1 class="project-title">MF<br>Beach Club</h1>
     </section>
 
     <!-- ── 2 : META ── -->
@@ -391,14 +398,14 @@ MF Beach Club is a rounded variable typeface in 4 styles: Sans, Sans Stencil, Se
 
     <!-- ── 3 : IMAGE GRID ── -->
     <section id="s-grid">
+        
+              <div class="grid-row col-2">
+        <img class="grid-img" src="links/beachclub/beachclub2.jpg" alt="" />
+        <img class="grid-img" src="links/beachclub/beachclub1.jpg" alt="" />
+      </div>
 
       <div class="grid-row col-1">
         <img class="grid-img" src="links/beachclub/beachclub5.gif" alt="" />
-      </div>
-
-      <div class="grid-row col-2">
-        <img class="grid-img" src="links/beachclub/beachclub2.jpg" alt="" />
-        <img class="grid-img" src="links/beachclub/beachclub1.jpg" alt="" />
       </div>
 
       <div class="grid-row col-1">
@@ -452,11 +459,55 @@ MF Beach Club is a rounded variable typeface in 4 styles: Sans, Sans Stencil, Se
   </div>
 
     <script>
-    document.fonts.ready.then(() => {
-  setTimeout(() => {
-    document.querySelector('.project-title').classList.add('show');
-  }, 100);
-});
+    // ── Animation automatique du titre : graisse (wght), stencil (STCL) et empattements (SRFS)
+    // évoluent en continu et en même temps, chacun sur sa propre onde.
+    (function () {
+      const title = document.querySelector('.project-title');
+
+      const WGHT = [100, 700];   // min / max graisse
+      const STCL = [0, 100];     // min / max stencil
+      const SRFS = [0, 100];     // min / max empattements
+
+      // Périodes (ms) : la graisse et le stencil bougent vite et ensemble,
+      // décalés d'un quart de cycle pour ne jamais être au repos en même temps.
+      const P_WGHT = 2400;
+      const P_STCL = 2400;
+      const PHASE_STCL = Math.PI / 2;
+      const P_SRFS = 7000;       // les empattements évoluent plus lentement
+
+      const wave = (t, period, phase) => 0.5 + 0.5 * Math.sin((t / period) * Math.PI * 2 + (phase || 0));
+      const mix = (r, k) => r[0] + (r[1] - r[0]) * k;
+      // Rend l'onde plus "nerveuse" : passe plus de temps aux extrêmes
+      const punch = k => k * k * (3 - 2 * k);
+
+      function apply(w, st, sr) {
+        title.style.fontVariationSettings =
+          "'wght' " + w.toFixed(1) + ", 'SRFS' " + sr.toFixed(1) + ", 'STCL' " + st.toFixed(1);
+      }
+
+      function start() {
+        title.classList.add('show');
+
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          apply(400, 0, 0);
+          return;
+        }
+
+        const t0 = performance.now();
+        function frame(now) {
+          const t = now - t0;
+          apply(
+            mix(WGHT, punch(wave(t, P_WGHT, -Math.PI / 2))),
+            mix(STCL, punch(wave(t, P_STCL, -Math.PI / 2 + PHASE_STCL))),
+            mix(SRFS, punch(wave(t, P_SRFS, 0)))
+          );
+          requestAnimationFrame(frame);
+        }
+        requestAnimationFrame(frame);
+      }
+
+      document.fonts.ready.then(() => setTimeout(start, 100));
+    })();
     </script>
     
 </body>

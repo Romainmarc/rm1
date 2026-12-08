@@ -39,12 +39,13 @@
       padding: 0 28px;
       z-index: 100;
       pointer-events: none;
+      mix-blend-mode: difference; /* texte inversé selon le fond */
     }
 
     .nav-logo {
       font-size: 15px;
       letter-spacing: 0;
-      color: #1A1A1A;
+      color: #ffffff;
       text-decoration: none;
       text-transform: uppercase;
       pointer-events: all;
@@ -65,7 +66,7 @@
     .nav-link {
       font-size: 15px;
       letter-spacing: 0;
-      color: #888;
+      color: #ffffff;
       text-decoration: none;
       text-transform: uppercase;
       transition: opacity 0.2s ease;
@@ -81,43 +82,27 @@
     }
 
     /* ══════════════════════════════
-       SECTION 1 — TITLE
+       SECTION 1 — COVER
     ══════════════════════════════ */
   #s-title {
+  position: sticky;   /* la couverture reste fixe : le reste défile par-dessus */
+  top: 0;
+  z-index: 0;
   height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
   background: #ffffff;
 }
 
-.project-title {
-  font-family: 'MFBeachClub', sans-serif;
-  font-size: clamp(60px, 11vw, 160px);
-  font-weight: 400;
-  text-transform: uppercase;
-  letter-spacing: 0.02em;
-  color: #1A1A1A;
-  text-align: center;
-  line-height: 0.9em;
-  cursor: default;
-  opacity: 0;
-  transform: translateY(14px);
-  font-variation-settings: 'wght' 400, 'SRFS' 0, 'STCL' 0;
-  transition: opacity 0.8s ease,
-              transform 1.1s cubic-bezier(0.16, 1, 0.3, 1),
-              font-variation-settings 0.55s cubic-bezier(0.16, 1, 0.3, 1),
-              letter-spacing 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+/* Toutes les sections suivantes passent au-dessus de la couverture */
+#s-meta, #s-grid, #s-video, #s-footer {
+  position: relative;
+  z-index: 1;
 }
 
-.project-title.show {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-.project-title:hover {
-  font-variation-settings: 'wght' 400, 'SRFS' 100, 'STCL' 0;
-  letter-spacing: 0.02em;
+.cover-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
     /* ══════════════════════════════
@@ -286,14 +271,8 @@
       .nav-logo,
       .nav-link { font-size: 11px; }
 
-      /* TITLE — smaller than other pages: "CONTEMPORAINE" is a long
-         unbreakable word and must fit within the screen width */
+      /* COVER */
       #s-title { height: 100svh; }
-      .project-title {
-        font-size: clamp(24px, 9vw, 72px);
-        padding: 0 16px;
-        overflow-wrap: anywhere;
-      }
 
       /* META : stacked in a single column */
       #s-meta { padding: 20px 16px 80px; }
@@ -373,9 +352,9 @@
 
   <div class="v-scroll">
 
-    <!-- ── 1 : TITLE ── -->
+    <!-- ── 1 : COVER ── -->
     <section id="s-title">
-      <h1 class="project-title">Re-création contemporaine</h1>
+      <img class="cover-img" src="links/recreationcontemporaine/recreationcontemporaine10.jpg" alt="Re-création contemporaine — couverture" />
     </section>
 
     <!-- ── 2 : META ── -->
@@ -393,9 +372,8 @@ This book questions the different creative processes that are anchored in an ext
     <!-- ── 3 : IMAGE GRID ── -->
     <section id="s-grid">
 
-              <div class="grid-row col-2">
+              <div class="grid-row col-1">
         <img class="grid-img" src="links/recreationcontemporaine/recreationcontemporaine1.jpg" alt="" />
-        <img class="grid-img" src="links/recreationcontemporaine/recreationcontemporaine10.jpg" alt="" />
       </div>
       <div class="grid-row col-1">
         <img class="grid-img" src="links/recreationcontemporaine/recreationcontemporaine.jpg" alt="" />
@@ -457,14 +435,6 @@ This book questions the different creative processes that are anchored in an ext
     </footer>
 
   </div>
-
-    <script>
-    document.fonts.ready.then(() => {
-  setTimeout(() => {
-    document.querySelector('.project-title').classList.add('show');
-  }, 100);
-});
-    </script>
     
 </body>
 </html>
