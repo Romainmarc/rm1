@@ -91,23 +91,35 @@
       flex-direction: column;
       justify-content: center;
       padding: 0 28px;
-      gap: 200px;
     }
 
-    .bio {
-      max-width: 100%;
-      font-size: clamp(12px, 1.4vw, 20px);
+    /* Deux colonnes : la biographie à gauche, et à droite les distinctions
+       (recognitions) puis le contact. La colonne de droite commence
+       exactement au milieu de l'écran, texte ferré à gauche. */
+    .info-grid {
+      display: grid;
+      grid-template-columns: calc(50vw - 28px) 1fr;
+      align-items: start;
+    }
+
+    .info-right {
+      display: flex;
+      flex-direction: column;
+      gap: 120px;
+    }
+
+    .bio,
+    .recognitions,
+    .contact {
+      font-size: clamp(12px, 1.4vw, 15px);
       line-height: 1;
       font-weight: 400;
       color: #1A1A1A;
+      text-align: left;
     }
 
-    .contact {
-      align-self: center;
-      margin-left: 10%;
-      font-size: clamp(12px, 1.4vw, 20px);
-      line-height: 1;
-      color: #1A1A1A;
+    .bio {
+      padding-right: 48px;
     }
 
     .contact a {
@@ -132,7 +144,7 @@
       pointer-events: none;
     }
 
-    .tagline span {
+    .tagline > span {
       display: block;
       font-size: 100px; /* overridden by JS */
       color: #B0B0B0;
@@ -140,7 +152,24 @@
       letter-spacing: -0.01em;
       padding-left: 20px;
       clip-path: inset(0 0 10% 0);
-        opacity: 0%;
+      opacity: 25%;   /* même rendu que sur la page d'accueil */
+    }
+
+    /* Tagline : fondu + léger slide-in par le bas, de gauche à droite
+       (même animation que sur la page d'accueil) */
+    .tagline .tch {
+      display: inline-block;
+      opacity: 0;
+      transform: translateY(0.25em);
+      transition: opacity 0.9s ease,
+                  transform 1.1s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: opacity, transform;
+    }
+
+    .tagline .tch.in { opacity: 1; transform: translateY(0); }
+
+    @media (prefers-reduced-motion: reduce) {
+      .tagline .tch { opacity: 1; transform: none; transition: none; }
     }
 
     /* ══════════════════════════════
@@ -149,15 +178,20 @@
     ══════════════════════════════ */
     .word { display: inline-block; white-space: nowrap; }
 
+    /* Le masque déborde de la boîte de la lettre : en haut pour les accents
+       (É, À…), sur les côtés pour l'approche des glyphes, et en bas juste assez
+       pour les jambages (g, p, y, virgules). Ainsi la lettre est entière
+       pendant toute l'animation et rien ne « saute » à la fin. */
     .info-text .char {
       display: inline-block;
-      clip-path: inset(0);
+      clip-path: inset(-0.35em -0.2em -0.28em -0.2em);
     }
 
     .info-text .ci {
       display: inline-block;
       opacity: 0;
-      transform: translateY(110%);
+      /* départ assez bas pour être caché sous le masque élargi */
+      transform: translateY(calc(100% + 0.65em));
       transition: transform 1.1s cubic-bezier(0.16, 1, 0.3, 1),
                   opacity 0.6s ease;      /* léger fondu */
       will-change: transform, opacity;
@@ -168,6 +202,7 @@
 
     @media (prefers-reduced-motion: reduce) {
       .info-text .ci { opacity: 1; transform: none; transition: none; }
+      .info-text .char { clip-path: none; }
     }
 
     /* ══════════════════════════════
@@ -187,22 +222,27 @@
          scrolls if the text is taller than the screen */
       .content {
         padding: 76px 16px 64px;
-        gap: 40px;
         justify-content: center;
         justify-content: safe center;
         overflow-y: auto;
       }
 
-      .bio,
-      .contact {
-        font-size: 13px;
-        line-height: 1.25;
+      /* Sur téléphone : une seule colonne — biographie, distinctions, contact */
+      .info-grid {
+        grid-template-columns: 1fr;
+        row-gap: 40px;
         flex-shrink: 0;
       }
 
+      .info-right { gap: 40px; }
+
+      .bio { padding-right: 0; }
+
+      .bio,
+      .recognitions,
       .contact {
-        align-self: flex-start;
-        margin-left: 0;
+        font-size: 13px;
+        line-height: 1.25;
       }
     }
   </style>
@@ -222,14 +262,22 @@
     </nav>
 
     <div class="content">
-      <p class="bio info-text">Paris-based graphic designer, I collaborate to develop distinctive visual identities and creative systems. From initial concept and strategic thinking to art direction and final execution, I take a holistic approach to design, combining a strong sensitivity to typography, visual language, and detail with a clear understanding of each project’s objectives.<br><br>
+      <div class="info-grid">
 
-Co-founder of Milletype Foundry, an independent type foundry established with Corentin Echivard, focusing on contemporary type design and bespoke typographic solutions.
-<br><br>Slanted Support independent type II, 2025<br>Type01 #10, 2025<br>Puces Typos #15, 2024<br>Speaker at By Machine of loving grace<br>Featured online on Étapes<br>Featured online on Ephemerides.Fun</p>
-      <div class="contact info-text">
-        <a href="tel:0638697719">+33(0)6.31.41.14.65</a><br>
-        <a href="mailto:hello@romainmarc.fr">hello@romainmarc.fr</a><br>
-        <span>Paris</span>
+        <!-- Colonne gauche : biographie -->
+        <p class="bio info-text">Paris-based graphic designer, I collaborate to develop distinctive visual identities and creative systems. From initial concept and strategic thinking to art direction and final execution, I take a holistic approach to design, combining a strong sensitivity to typography, visual language, and detail with a clear understanding of each project’s objectives.<br><br>Co-founder of Milletype Foundry, an independent type foundry established with Corentin Echivard, focusing on contemporary type design and bespoke typographic solutions.</p>
+
+        <!-- Colonne droite : distinctions, puis contact plus bas -->
+        <div class="info-right">
+          <p class="recognitions info-text">Slanted Support independent type II, 2025<br>Type01 #10, 2025<br>Puces Typos #15, 2024<br>Speaker at By Machine of loving grace<br>Featured online on Étapes<br>Featured online on Ephemerides.Fun</p>
+
+          <div class="contact info-text">
+            <a href="tel:0638697719">+33(0)6.31.41.14.65</a><br>
+            <a href="mailto:hello@romainmarc.fr">hello@romainmarc.fr</a><br>
+            <span>Paris</span>
+          </div>
+        </div>
+
       </div>
     </div>
 
@@ -240,14 +288,54 @@ Co-founder of Milletype Foundry, an independent type foundry established with Co
   </div>
 
   <script>
+    /* Le texte va de la marge gauche (20px) à la marge droite (20px),
+       comme sur la page d'accueil */
     function fitTagline() {
-      const span = document.querySelector('.tagline span');
-      const available = window.innerWidth - 20;
+      const span = document.querySelector('.tagline > span');
+      const available = window.innerWidth - 40;
+      // largeur réelle des lettres (et non de la boîte du span)
+      const range = document.createRange();
+      range.selectNodeContents(span);
+      const measure = () => range.getBoundingClientRect().width;
       span.style.fontSize = '200px';
-      span.style.fontSize = (200 * available / span.scrollWidth) + 'px';
+      span.style.fontSize = (200 * available / measure()) + 'px';
+      // 2e passe : corrige l'arrondi des polices
+      const size = parseFloat(span.style.fontSize);
+      span.style.fontSize = (size * available / measure()) + 'px';
     }
 
-    document.fonts.ready.then(fitTagline);
+    /* Tagline : découpage en lettres + apparition en vague de gauche à droite */
+    (function () {
+      const SPREAD = 1.4;   // durée (s) du balayage gauche → droite sur toute la largeur
+      const START  = 0.15;  // délai avant la première lettre (s)
+      const span = document.querySelector('.tagline > span');
+      const text = span.textContent.trim();
+      span.setAttribute('aria-label', text);
+      span.textContent = '';
+      const chars = [];
+      for (const ch of text) {
+        if (ch === ' ') { span.appendChild(document.createTextNode(' ')); continue; }
+        const c = document.createElement('span');
+        c.className = 'tch';
+        c.setAttribute('aria-hidden', 'true');
+        c.textContent = ch;
+        span.appendChild(c);
+        chars.push(c);
+      }
+
+      document.fonts.ready.then(() => {
+        fitTagline();
+        const w = window.innerWidth || 1;
+        chars.forEach(c => {
+          const x = Math.max(0, Math.min(1, c.getBoundingClientRect().left / w));
+          c.style.transitionDelay = (START + x * SPREAD).toFixed(3) + 's';
+        });
+        requestAnimationFrame(() => requestAnimationFrame(() =>
+          chars.forEach(c => c.classList.add('in'))
+        ));
+      });
+    })();
+
     window.addEventListener('resize', fitTagline);
 
     /* Texte d'information : lettres qui glissent depuis le bas, de gauche à droite, ligne après ligne */
@@ -291,17 +379,25 @@ Co-founder of Milletype Foundry, an independent type foundry established with Co
         split(b);
       });
 
+      function finish() { blocks.forEach(b => b.classList.add('done')); }
+
       function play() {
-        if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) { finish(); return; }
         const w = window.innerWidth || 1;
+        let maxDelay = 0;
         // Même délai pour toutes les lignes : il ne dépend que de la position horizontale
         chars.forEach(c => {
           const x = Math.max(0, Math.min(1, c.getBoundingClientRect().left / w));
-          c.firstChild.style.transitionDelay = (x * SPREAD).toFixed(3) + 's';
+          const d = x * SPREAD;
+          if (d > maxDelay) maxDelay = d;
+          c.firstChild.style.transitionDelay = d.toFixed(3) + 's';
         });
-        requestAnimationFrame(() => chars.forEach(c => c.classList.add('in')));
-        // Fin de l'animation : on retire les masques
-        setTimeout(() => blocks.forEach(b => b.classList.add('done')), (SPREAD + 1.1 + 0.2) * 1000);
+        // Double rAF : garantit que l'état de départ est bien peint avant de lancer
+        requestAnimationFrame(() => requestAnimationFrame(() =>
+          chars.forEach(c => c.classList.add('in'))
+        ));
+        // Fin réelle de l'animation (dernière lettre) : on retire les masques
+        setTimeout(finish, (maxDelay + 1.1 + 0.15) * 1000);
       }
 
       document.fonts.ready.then(() => requestAnimationFrame(play));

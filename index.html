@@ -246,23 +246,35 @@
       flex-direction: column;
       justify-content: center;
       padding: 0 28px;
-      gap: 200px;
     }
 
-    .bio {
-      max-width: 100%;
-      font-size: clamp(12px, 1.4vw, 20px);
+    /* Deux colonnes : la biographie à gauche, et à droite les distinctions
+       (recognitions) puis le contact. La colonne de droite commence
+       exactement au milieu de l'écran, texte ferré à gauche. */
+    .info-grid {
+      display: grid;
+      grid-template-columns: calc(50vw - 28px) 1fr;
+      align-items: start;
+    }
+
+    .info-right {
+      display: flex;
+      flex-direction: column;
+      gap: 120px;
+    }
+
+    .bio,
+    .recognitions,
+    .contact {
+      font-size: clamp(12px, 1.4vw, 15px);
       line-height: 1;
       font-weight: 400;
       color: #1A1A1A;
+      text-align: left;
     }
 
-    .contact {
-      align-self: center;
-      margin-left: 10%;
-      font-size: clamp(12px, 1.4vw, 20px);
-      line-height: 1;
-      color: #1A1A1A;
+    .bio {
+      padding-right: 48px;
     }
 
     .contact a {
@@ -330,15 +342,20 @@
     ══════════════════════════════ */
     .word { display: inline-block; white-space: nowrap; }
 
+    /* Le masque déborde de la boîte de la lettre : en haut pour les accents
+       (É, À…), sur les côtés pour l'approche des glyphes, et en bas juste assez
+       pour les jambages (g, p, y, virgules). La lettre est entière pendant
+       toute l'animation et rien ne « saute » à la fin. */
     .ich {
       display: inline-block;
-      clip-path: inset(0);
+      clip-path: inset(-0.35em -0.2em -0.28em -0.2em);
     }
 
     .ici {
       display: inline-block;
       opacity: 0;
-      transform: translateY(110%);
+      /* départ assez bas pour être caché sous le masque élargi */
+      transform: translateY(calc(100% + 0.65em));
       transition: transform 1.1s cubic-bezier(0.16, 1, 0.3, 1),
                   opacity 0.6s ease;
       will-change: transform, opacity;
@@ -349,6 +366,7 @@
 
     @media (prefers-reduced-motion: reduce) {
       .ici { opacity: 1; transform: none; transition: none; }
+      .ich { clip-path: none; }
     }
 
     /* ══════════════════════════════
@@ -385,22 +403,27 @@
          scrolls if the screen is short */
       .content {
         padding: 76px 16px 64px;
-        gap: 40px;
         justify-content: center;
         justify-content: safe center;
         overflow-y: auto;
       }
 
-      .bio,
-      .contact {
-        font-size: 13px;
-        line-height: 1.25;
+      /* Sur téléphone : une seule colonne — biographie, distinctions, contact */
+      .info-grid {
+        grid-template-columns: 1fr;
+        row-gap: 40px;
         flex-shrink: 0;
       }
 
+      .info-right { gap: 40px; }
+
+      .bio { padding-right: 0; }
+
+      .bio,
+      .recognitions,
       .contact {
-        align-self: flex-start;
-        margin-left: 0;
+        font-size: 13px;
+        line-height: 1.25;
       }
     }
   </style>
@@ -467,14 +490,22 @@
     <section id="information-section" class="snap-section">
 
       <div class="content">
-        <p class="bio info-text">Paris-based graphic designer, I collaborate to develop distinctive visual identities and creative systems. From initial concept and strategic thinking to art direction and final execution, I take a holistic approach to design, combining a strong sensitivity to typography, visual language, and detail with a clear understanding of each project’s objectives.<br><br>
+        <div class="info-grid">
 
-Co-founder of Milletype Foundry, an independent type foundry established with Corentin Echivard, focusing on contemporary type design and bespoke typographic solutions.
-<br><br>Slanted Support independent type II, 2025<br>Type01 #10, 2025<br>Puces Typos #15, 2024<br>Speaker at By Machine of loving grace<br>Featured online on Étapes<br>Featured online on Ephemerides.Fun</p>
-        <div class="contact info-text">
-          <a href="tel:0638697719">+33(0)6.31.41.14.65</a><br>
-          <a href="mailto:hello@romainmarc.fr">hello@romainmarc.fr</a><br>
-          <span>Paris</span>
+          <!-- Colonne gauche : biographie -->
+          <p class="bio info-text">Paris-based graphic designer, I collaborate to develop distinctive visual identities and creative systems. From initial concept and strategic thinking to art direction and final execution, I take a holistic approach to design, combining a strong sensitivity to typography, visual language, and detail with a clear understanding of each project’s objectives.<br><br>Co-founder of Milletype Foundry, an independent type foundry established with Corentin Echivard, focusing on contemporary type design and bespoke typographic solutions.</p>
+
+          <!-- Colonne droite : distinctions, puis contact plus bas -->
+          <div class="info-right">
+            <p class="recognitions info-text">Slanted Support independent type II, 2025<br>Type01 #10, 2025<br>Puces Typos #15, 2024<br>Speaker at By Machine of loving grace<br>Featured online on Étapes<br>Featured online on Ephemerides.Fun</p>
+
+            <div class="contact info-text">
+              <a href="tel:0638697719">+33(0)6.31.41.14.65</a><br>
+              <a href="mailto:hello@romainmarc.fr">hello@romainmarc.fr</a><br>
+              <span>Paris</span>
+            </div>
+          </div>
+
         </div>
       </div>
 
@@ -854,15 +885,25 @@ Co-founder of Milletype Foundry, an independent type foundry established with Co
         split(b);
       });
 
+      function finish() { blocks.forEach(b => b.classList.add('done')); }
+
       function reveal() {
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) { finish(); return; }
         const w = window.innerWidth || 1;
+        let maxDelay = 0;
         // Le délai ne dépend que de la position horizontale : toutes les lignes démarrent ensemble
         chars.forEach(({ box, inner }) => {
           const x = Math.max(0, Math.min(1, box.getBoundingClientRect().left / w));
-          inner.style.transitionDelay = (x * SPREAD).toFixed(3) + 's';
+          const d = x * SPREAD;
+          if (d > maxDelay) maxDelay = d;
+          inner.style.transitionDelay = d.toFixed(3) + 's';
         });
-        requestAnimationFrame(() => chars.forEach(({ box }) => box.classList.add('in')));
-        setTimeout(() => blocks.forEach(b => b.classList.add('done')), (SPREAD + 1.1 + 0.2) * 1000);
+        // Double rAF : garantit que l'état de départ est bien peint avant de lancer
+        requestAnimationFrame(() => requestAnimationFrame(() =>
+          chars.forEach(({ box }) => box.classList.add('in'))
+        ));
+        // Fin réelle de l'animation (dernière lettre) : on retire les masques
+        setTimeout(finish, (maxDelay + 1.1 + 0.15) * 1000);
       }
 
       let played = false;
