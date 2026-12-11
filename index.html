@@ -208,14 +208,22 @@
     /* Apparition : les lettres entrent par le bas, de gauche à droite, sans fondu.
        Chaque lettre est son propre masque : elle ne déborde jamais sur les
        lettres voisines ni sur les autres lignes. */
+    /* Le masque déborde de la lettre (accents en haut, jambages en bas,
+       approche sur les côtés) : rien n'est coupé ni ne « saute » à la fin.
+       On neutralise aussi la règle générique .char (fondu + décalage de la boîte). */
     .work-title .char {
       display: inline-block;
-      clip-path: inset(0);
+      opacity: 1;
+      transform: none;
+      transition: none;
+      will-change: auto;
+      clip-path: inset(-0.35em -0.2em -0.28em -0.2em);
     }
 
     .work-title .ci {
       display: inline-block;
-      transform: translateY(110%);
+      /* départ assez bas pour rester caché sous le masque élargi */
+      transform: translateY(calc(100% + 0.65em));
       transition: transform 1.1s cubic-bezier(0.16, 1, 0.3, 1);
       will-change: transform;
     }
@@ -453,12 +461,15 @@
 
     <!-- ── SECTION 2 : SELECTED WORKS ── -->
     <section id="selected-works-section" class="snap-section">
-
+        
       <div class="works">
-                   <a href="arcostudio.html" class="work-title">
+        <a href="diorchristmas.html" class="work-title">
+          Dior Holiday Season
+        </a>
+        <a href="arcostudio.html" class="work-title">
         Arco Studio
       </a> 
-                                          <a href="diorsans.html" class="work-title">
+            <a href="diorsans.html" class="work-title">
           Dior Sans
         </a>
                             <a href="alarecherche.html" class="work-title">
