@@ -219,6 +219,12 @@
 
 #s-video::-webkit-scrollbar { display: none; }
 
+/* Titres SVG : lettrage sombre sur fond transparent → carte blanche */
+.video-item.svg-item {
+  background: #ffffff;
+  object-fit: contain;
+}
+
 .video-item {
   scroll-snap-align: center;
   flex-shrink: 0;
@@ -405,8 +411,9 @@
     <!-- ── 2 : META ── -->
     <section id="s-meta">
       <div class="meta-row">
-        <span class="meta-label">Packaging</span>
-        <span class="meta-label">Christian Dior Christmas 2026</span>
+        <span class="meta-label">Packaging <br> Movie title </span>
+        <span class="meta-label">Dior holiday season 2026</span>
+           <span class="meta-label">For the 2026 holiday season, Packaging design for Christian Dior 2026 holiday season. The project develops a graphic language of the Christmas movie made in collaboration with French movie maker Sylvain Chomet bridging the house's heritage and the festive spirit, each piece extends the gift moment.</span>
         <p class="meta-desc">
 <br>
         </p>
@@ -443,6 +450,12 @@
 
         
     </section>
+      
+       <!-- ── 4 : VIDEO / DARK ── -->
+    <section id="s-video">
+  <img class="video-item svg-item" src="links/diorchristmas/diortitle2.png" alt="Christian Dior's Night in Color" />
+  <img class="video-item svg-item" src="links/diorchristmas/diortitle1.png" alt="Christian Dior's Colourful Christmas" />
+</section>
       
       
        <!-- ── 5 : FOOTER ── -->

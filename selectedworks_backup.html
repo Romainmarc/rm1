@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Romain Marc — Selected Works</title>
+  <link rel="icon" href="favicon.ico" sizes="any" />
+
+  <style>
+   @font-face {
+  font-family: 'MFBeachClub';
+  src: url('fonts/MFBeachClubVF.ttf') format('truetype');
+  font-weight: 100 700;
+  font-style: normal;
+}
+
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      height: 100%;
+      overflow: hidden;
+      background: #FFFFFF;
+      font-family: 'MFBeachClub', sans-serif;
+      color: #1A1A1A;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    /* ── PAGE ── */
+    .page {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+    }
+
+      /* ── NAV ── */
+    nav {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      padding: 0 28px;
+      z-index: 10;
+    }
+
+    .nav-logo {
+      font-size: 15px;
+      letter-spacing: 0;
+      color: #1A1A1A;
+      text-decoration: none;
+      text-transform: uppercase;
+    }
+
+    .nav-center {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .nav-right {
+      margin-left: auto;
+    }
+
+    .nav-link {
+      font-size: 15px;
+      letter-spacing: 0;
+      color: #1A1A1A;
+      text-decoration: none;
+      text-transform: uppercase;
+      transition: opacity 0.2s ease;
+    }
+
+    .nav-link:hover {
+      opacity: 0.45;
+    }
+
+    /* ── PROJECT LIST ── */
+    .works {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0;
+      z-index: 6;
+    }
+
+    .work-title {
+      font-size: clamp(36px, 1.4vw, 96px);
+      font-weight: 400;
+      color: #1A1A1A;
+      text-decoration: none;
+      line-height: 1.05em;
+      cursor: pointer;
+      white-space: nowrap;
+      display: block;
+      text-align: center;
+      opacity: 0.25;
+      letter-spacing: 0em;
+      font-variation-settings: 'wght' 400, 'SRFS' 0, 'STCL' 0;
+      transition: opacity 0.3s ease,
+                  font-variation-settings 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+                  letter-spacing 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .work-title:hover {
+      opacity: 1;
+      font-variation-settings: 'wght' 400, 'SRFS' 100, 'STCL' 0;
+      letter-spacing: 0.08em;
+    }
+
+    /* Apparition : les lettres entrent par le bas, de gauche à droite, sans fondu.
+       Chaque lettre est son propre masque : elle ne déborde jamais sur les
+       lettres voisines ni sur les autres lignes. */
+    .work-title .char {
+      display: inline-block;
+      clip-path: inset(0);
+    }
+
+    .work-title .ci {
+      display: inline-block;
+      transform: translateY(110%);
+      transition: transform 1.1s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: transform;
+    }
+
+    .work-title .char.in .ci { transform: translateY(0); }
+
+    /* Animation terminée : on retire les masques (accents et survol non coupés) */
+    .work-title.done .char { clip-path: none; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .work-title .ci { transform: none; transition: none; }
+    }
+
+    /* ══════════════════════════════
+       RESPONSIVE — PHONE / SMALL TABLETS
+    ══════════════════════════════ */
+    @media (max-width: 768px) {
+
+      /* Page matches the visible viewport (mobile browser bars) */
+      .page { height: 100dvh; }
+
+      /* NAV — same size as on the project pages */
+      nav { padding: 0 16px; }
+      .nav-logo,
+      .nav-link { font-size: 11px; }
+
+      /* PROJECT LIST — titles can wrap, list scrolls if the screen is short */
+      .works {
+        padding: 76px 16px 24px;
+        justify-content: center;
+        justify-content: safe center;
+        overflow-y: auto;
+      }
+
+      .work-title {
+        font-size: clamp(17px, 5.5vw, 28px);
+        white-space: normal;
+        padding: 2px 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="page">
+
+ <nav>
+      <a href="index.html" class="nav-logo">ROMAIN MARC</a>
+      <div class="nav-center">
+        <a href="#" class="nav-link">Selected Works</a>
+      </div>
+      <div class="nav-right">
+        <a href="about.html" class="nav-link">Information</a>
+      </div>
+    </nav>
+
+    <div class="works">
+                      <div class="works">
+                   <a href="diorchristmas.html" class="work-title">
+        Dior Holyday Season 
+      </a> 
+                 <a href="arcostudio.html" class="work-title">
+        Arco Studio
+      </a> 
+                        <a href="diorsans.html" class="work-title">
+          Dior Sans
+        </a>
+                            <a href="alarecherche.html" class="work-title">
+          À la recherche
+        </a>
+                  <a href="recreationcontemporaine.html" class="work-title">
+          Re-Création contemporaine
+        </a>
+        <a href="beachclub.html" class="work-title">
+          MF Beach Club
+        </a>
+                 <a href="lesplisdureel.html" class="work-title">
+          Les plis du réel
+        </a>
+                  <a href="corinthe.html" class="work-title">
+          MF Corinthe
+        </a>
+      <!-- ──<a href="purplehaze.html" class="work-title">
+          Purple Haze/Greek and Georgian
+        </a>── -->
+        <a href="ostensible.html" class="work-title">
+          Ostensible
+        </a>
+
+        
+    </div>
+
+
+
+    <div class="bottom-bar"></div>
+
+  </div>
+
+  <script>
+    /* ── APPARITION DES TITRES ──
+       Les lettres entrent par le bas, sans fondu, de gauche à droite : celles de gauche
+       arrivent d'abord, celles de droite ensuite, tous les titres en même temps. */
+    (function () {
+      const START  = 0.1;    // délai avant la première lettre (s)
+      const SPREAD = 1.0;    // durée (s) du balayage gauche → droite sur toute la largeur
+
+      function split(el) {
+        const text = el.textContent.trim().replace(/\s+/g, ' ');
+        el.setAttribute('aria-label', text);
+        el.textContent = '';
+        const chars = [];
+        for (const ch of text) {
+          if (ch === ' ') { el.appendChild(document.createTextNode(' ')); continue; }
+          const box = document.createElement('span');
+          box.className = 'char';
+          box.setAttribute('aria-hidden', 'true');
+          const inner = document.createElement('span');
+          inner.className = 'ci';
+          inner.textContent = ch;
+          box.appendChild(inner);
+          el.appendChild(box);
+          chars.push({ box, inner });
+        }
+        return chars;
+      }
+
+      const titles = [...document.querySelectorAll('.work-title')];
+      const rows = titles.map(split);
+
+      document.fonts.ready.then(() => requestAnimationFrame(() => {
+        const w = window.innerWidth || 1;
+        rows.forEach(chars => chars.forEach(({ box, inner }) => {
+          const x = Math.max(0, Math.min(1, box.getBoundingClientRect().left / w));
+          inner.style.transitionDelay = (START + x * SPREAD).toFixed(3) + 's';
+        }));
+        requestAnimationFrame(() => rows.forEach(chars => chars.forEach(({ box }) => box.classList.add('in'))));
+
+        // Fin de l'animation (dernier délai + durée de la transition) : on retire les masques
+        setTimeout(() => titles.forEach(t => t.classList.add('done')), (START + SPREAD + 1.1 + 0.2) * 1000);
+      }));
+    })();
+  </script>
+
+</body>
+</html>

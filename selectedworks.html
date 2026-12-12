@@ -121,12 +121,14 @@
        lettres voisines ni sur les autres lignes. */
     .work-title .char {
       display: inline-block;
-      clip-path: inset(0);
+      /* Masque élargi : les jambages (y, p), accents et débords de la police
+         ne sont plus coupés pendant l'animation */
+      clip-path: inset(-0.5em -0.3em -0.3em -0.3em);
     }
 
     .work-title .ci {
       display: inline-block;
-      transform: translateY(110%);
+      transform: translateY(160%); /* part sous le masque élargi */
       transition: transform 1.1s cubic-bezier(0.16, 1, 0.3, 1);
       will-change: transform;
     }
