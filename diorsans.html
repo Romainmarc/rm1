@@ -132,7 +132,7 @@
       z-index: 0;
     }
 
-    #s-meta, #s-grid, #s-video, #s-footer {
+    #s-meta, #s-grid, #s-full, #s-video, #s-footer {
       position: relative;
       z-index: 1;
     }
@@ -209,6 +209,24 @@
     .col-3      .grid-img { height: 50vh; }
     .col-1-2stack .grid-img { height: 65vh; }
     .col-1-2stack .stack .grid-img { height: calc((65vh - 12px) / 2); }
+
+    /* ══════════════════════════════
+       SECTION 3b — IMAGES PLEINE HAUTEUR
+       Chaque rangée occupe exactement la hauteur de l'écran
+       (la marge de 13px en haut et en bas est comprise dedans).
+    ══════════════════════════════ */
+    #s-full {
+      background: #000000;
+      padding: 0 13px 13px;   /* pas de marge en haut : la grille au-dessus en a déjà une */
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+
+    #s-full .grid-img {
+      height: calc(100vh - 26px);
+      object-fit: cover;
+    }
 
     /* ══════════════════════════════
        SECTION 4 — BLACK / VIDEO
@@ -338,6 +356,13 @@
 
       .stack { gap: 10px; }
 
+      /* IMAGES PLEINE HAUTEUR : sur téléphone, empilées à leur hauteur naturelle */
+      #s-full { padding: 0 10px 10px; gap: 10px; }
+      #s-full .grid-img {
+        height: auto;
+        object-fit: contain;
+      }
+
       /* Hauteur naturelle de chaque image (plus de hauteurs en vh) */
       .col-1 .grid-img,
       .col-2 .grid-img,
@@ -437,8 +462,18 @@ variation. The ascenders become more discreet, gently softened, allowing the for
         <img class="grid-img" src="links/diorsans/diorsans9.png" alt="" />
         <img class="grid-img" src="links/diorsans/diorsans10.png" alt="" />
       </div>
-        
-                      <div class="grid-row col-2">
+
+    </section>
+
+    <!-- ── 3b : IMAGES PLEINE HAUTEUR ── -->
+    <section id="s-full">
+
+      <div class="grid-row col-2">
+        <img class="grid-img" src="links/diorsans/mockupexpo2.png" alt="" />
+        <img class="grid-img" src="links/diorsans/mockupexpo1.png" alt="" />
+      </div>
+
+      <div class="grid-row col-2">
         <img class="grid-img" src="links/diorsans/scenographie4.png" alt="" />
         <img class="grid-img" src="links/diorsans/scenographie2.png" alt="" />
       </div>
