@@ -264,7 +264,7 @@
     ══════════════════════════════ */
     #s-full {
       background: #000000;
-      padding: 0 13px 13px;   /* pas de marge en haut : la grille au-dessus en a déjà une */
+      padding: 13px 13px 0;   /* pas de marge en bas : la grille en dessous en a déjà une */
       display: flex;
       flex-direction: column;
       gap: 13px;
@@ -481,7 +481,7 @@
       .stack { gap: 10px; }
 
       /* IMAGES PLEINE HAUTEUR : sur téléphone, empilées à leur hauteur naturelle */
-      #s-full { padding: 0 10px 10px; gap: 10px; }
+      #s-full { padding: 10px 10px 0; gap: 10px; }
       #s-full .grid-img {
         height: auto;
         object-fit: contain;
@@ -557,6 +557,21 @@ The specimen presents the typeface at every size, and a series of applications p
     </section>
 
     <!-- ── 3 : IMAGE GRID ── -->
+    <!-- ── 3a : IMAGES PLEINE HAUTEUR ── -->
+    <section id="s-full">
+
+      <div class="grid-row col-2">
+        <img class="grid-img" src="links/diorsans/mockupexpo2.png" alt="" />
+        <img class="grid-img" src="links/diorsans/mockupexpo1.png" alt="" />
+      </div>
+
+      <div class="grid-row col-2">
+        <img class="grid-img" src="links/diorsans/scenographie4.png" alt="" />
+        <img class="grid-img" src="links/diorsans/scenographie2.png" alt="" />
+      </div>
+
+    </section>
+
     <section id="s-grid">
         
               <div class="grid-row col-2">
@@ -586,21 +601,6 @@ The specimen presents the typeface at every size, and a series of applications p
       <div class="grid-row col-2">
         <img class="grid-img" src="links/diorsans/diorsans9.png" alt="" />
         <img class="grid-img" src="links/diorsans/diorsans10.png" alt="" />
-      </div>
-
-    </section>
-
-    <!-- ── 3b : IMAGES PLEINE HAUTEUR ── -->
-    <section id="s-full">
-
-      <div class="grid-row col-2">
-        <img class="grid-img" src="links/diorsans/mockupexpo2.png" alt="" />
-        <img class="grid-img" src="links/diorsans/mockupexpo1.png" alt="" />
-      </div>
-
-      <div class="grid-row col-2">
-        <img class="grid-img" src="links/diorsans/scenographie4.png" alt="" />
-        <img class="grid-img" src="links/diorsans/scenographie2.png" alt="" />
       </div>
 
     </section>
