@@ -7,9 +7,9 @@
 
   <style>
     @font-face {
-  font-family: 'MFBeachClub';
-  src: url('fonts/MFBeachClubVF.ttf') format('truetype');
-  font-weight: 100 700;
+  font-family: 'Switzer';
+  src: url('fonts/Switzer-Variable.ttf') format('truetype');
+  font-weight: 100 900;
   font-style: normal;
 }
 
@@ -22,7 +22,7 @@
     html, body {
       height: 100%;
       background: #ededed;
-      font-family: 'MFBeachClub', sans-serif;
+      font-family: 'Switzer', sans-serif;
       color: #1A1A1A;
       -webkit-text-size-adjust: 100%;
     }
@@ -38,17 +38,21 @@
       align-items: center;
       padding: 0 28px;
       z-index: 100;
+      mix-blend-mode: difference; /* texte inversé selon le fond */
       pointer-events: none;
     }
 
     .nav-logo {
-      font-size: 15px;
+      font-size: 12px;
       letter-spacing: 0;
-      color: #1A1A1A;
+      color: #ffffff;
       text-decoration: none;
       text-transform: uppercase;
       pointer-events: all;
+      transition: opacity 0.2s ease;
     }
+
+    .nav-logo:hover { opacity: 0.5; }
 
     .nav-center {
       position: absolute;
@@ -63,9 +67,9 @@
     }
 
     .nav-link {
-      font-size: 15px;
+      font-size: 12px;
       letter-spacing: 0;
-      color: #888;
+      color: #ffffff;
       text-decoration: none;
       text-transform: uppercase;
       transition: opacity 0.2s ease;
@@ -92,7 +96,7 @@
 }
 
 .project-title {
-  font-family: 'MFBeachClub', sans-serif;
+  font-family: 'Switzer', sans-serif;
   font-size: clamp(60px, 11vw, 160px);
   font-weight: 400;
   text-transform: uppercase;
@@ -103,21 +107,13 @@
   cursor: default;
   opacity: 0;
   transform: translateY(14px);
-  font-variation-settings: 'wght' 400, 'SRFS' 0, 'STCL' 0;
   transition: opacity 0.8s ease,
-              transform 1.1s cubic-bezier(0.16, 1, 0.3, 1),
-              font-variation-settings 0.55s cubic-bezier(0.16, 1, 0.3, 1),
-              letter-spacing 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+              transform 1.1s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .project-title.show {
   opacity: 1;
   transform: translateY(0);
-}
-
-.project-title:hover {
-  font-variation-settings: 'wght' 400, 'SRFS' 100, 'STCL' 0;
-  letter-spacing: 0.02em;
 }
 
     /* ══════════════════════════════
@@ -129,22 +125,62 @@
     }
 
     .meta-row {
+      row-gap: 15px;   /* une ligne vide, comme entre deux paragraphes */
       display: grid;
       grid-template-columns: 25vw 25vw 1fr;
     }
 
     .meta-label {
-      font-size: 15px;
+      line-height: 1.25;
+      font-size: 12px;
       letter-spacing: 0.08em;
       color: #999;
       text-transform: uppercase;
     }
 
     .meta-desc {
-      font-size: 15px;
-      color: #555;
-      line-height: 1;
+      font-size: 12px;
+      color: #1A1A1A;
+      line-height: 1.25;
       max-width: 900px;
+    }
+
+    /* Même taille que les titres de Selected Works */
+    .meta-title {
+      font-size: clamp(36px, 1.4vw, 96px);
+      font-weight: 400;
+      line-height: 1.05;
+      color: #1A1A1A;
+    }
+
+    /* Sur ordinateur : titre à gauche ; à droite, la description puis les indications */
+    @media (min-width: 769px) {
+      .meta-row {
+        grid-template-columns: 50vw 1fr;
+        grid-template-rows: auto auto 1fr;
+        row-gap: 15px;
+      }
+      .meta-title { grid-column: 1; grid-row: 1 / span 3; align-self: start; padding-right: 20px; margin-top: -2px; }
+      .meta-desc { grid-column: 2; }
+      .meta-label { grid-column: 2; line-height: 1.25; }
+      .meta-label:empty { display: none; }
+    }
+    @media (max-width: 768px) {
+      .meta-title { font-size: clamp(17px, 5.5vw, 28px); }
+    }
+
+    /* Titre : même apparition que dans Selected Works (lettres qui montent, de gauche à droite) */
+    .meta-title .tw { display: inline-block; white-space: nowrap; }
+    .meta-title .tc { display: inline-block; clip-path: inset(-0.5em -0.3em -0.3em -0.3em); }
+    .meta-title .ti {
+      display: inline-block;
+      transform: translateY(160%);
+      transition: transform 1.1s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .meta-title.in .ti { transform: translateY(0); }
+    .meta-title.done .tc { clip-path: none; }
+    @media (prefers-reduced-motion: reduce) {
+      .meta-title .ti { transform: none; transition: none; }
     }
 
     /* ══════════════════════════════
@@ -183,7 +219,7 @@
       object-fit:cover;
       display: block;
       background: #ffffff;
-        border-radius: 8px;
+      border-radius: 8px;
     }
 
     .col-1      .grid-img { height: 100vh; }
@@ -216,15 +252,15 @@
   flex-shrink: 0;
   width: 80vw;
   aspect-ratio: 16 / 9;
-  border-radius: 2px;
   object-fit:contain;
+  border-radius: 2px;
 }
       
         /* ══════════════════════════════
        SECTION 5 — FOOTER (Swiss)
     ══════════════════════════════ */
     #s-footer {
-      height: 66vh;
+      min-height: 240px;
       background: #ffffff;
       padding: 20px 20px 16px;
       display: flex;
@@ -239,8 +275,8 @@
     }
 
     .footer-label {
-      font-size: 15px;
-      letter-spacing: 0.08em;
+      font-size: 12px;
+      letter-spacing: 0;
       color: #999;
       text-transform: uppercase;
     }
@@ -251,14 +287,33 @@
     }
 
     .footer-link {
-      font-size: 15px;
+      font-size: 12px;
       letter-spacing: 0;
       color: #999;
       text-decoration: none;
-      transition: opacity 0.2s ease;
+      transition: color 0.2s ease;
     }
 
-    .footer-link:hover { opacity: 0.5; }
+    .footer-link:hover { color: #1A1A1A; }
+
+    /* Footer : apparition comme le header de l'accueil — pas de fondu,
+       les lettres glissent depuis le bas, masquées par la ligne du texte */
+    #s-footer .fw {
+      display: inline-block;
+      white-space: nowrap;
+      font-style: normal;
+      clip-path: inset(0 -0.1em);
+    }
+    #s-footer .fc {
+      display: inline-block;
+      font-style: normal;
+      transform: translateY(110%);
+      transition: transform 1.1s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    #s-footer .in .fc { transform: translateY(0); }
+    @media (prefers-reduced-motion: reduce) {
+      #s-footer .fc { transform: none; transition: none; }
+    }
 
     .footer-meta {
       display: flex;
@@ -269,7 +324,7 @@
 
     .footer-meta span {
       font-size: 12px;
-      letter-spacing: 0.08em;
+      letter-spacing: 0;
       color: #999;
       text-transform: uppercase;
     }
@@ -300,16 +355,15 @@
       #s-meta { padding: 20px 16px 80px; }
       .meta-row {
         grid-template-columns: 1fr;
-        row-gap: 4px;
+        row-gap: 15px;
       }
       .meta-label {
         font-size: 12px;
-        line-height: 1.2;
+        line-height: 1.25;
       }
       .meta-desc {
-        font-size: 14px;
+        font-size: 12px;
         line-height: 1.25;
-        margin-top: 16px;
         max-width: none;
       }
 
@@ -361,7 +415,7 @@
       /* FOOTER : free height, 2×2 columns */
       #s-footer {
         height: auto;
-        min-height: 66svh;
+        min-height: 0;
         padding: 20px 16px 16px;
         gap: 60px;
       }
@@ -402,11 +456,14 @@
     <!-- ── 2 : META ── -->
     <section id="s-meta">
       <div class="meta-row">
+        <h2 class="meta-title">PRAd’A</h2>
+        <p class="meta-desc">
+The PRAd’A (Palmarès régional d’architecture en Nouvelle-Aquitaine) is a prize list that rewards architectural creations in the Nouvelle-Aquitaine region. The identity system is inspired by its classification into categories: S, M, L and XL. It is based on adaptability, games of scale and construction, with a variable typeface as its playground.<br><br>
+The letters stretch from very narrow to very wide while keeping the same thin line, like a plan adjusting to its plot. The typeface becomes both the voice of the event and a way to express the size of the projects.<br><br>
+In the exhibition, the projects are printed on long sheets of paper suspended in the space. Visitors walk along and between them, and discover the buildings through photographs, drawings and texts.
+        </p>
         <span class="meta-label">Graphic Design</span>
         <span class="meta-label">Design: Tabaramounien <br> Scenography: MJ Studio</span>
-        <p class="meta-desc">
-The PRAd’A (Palmarès Rédional d'architecture en Nouvelle-Aquitaine) is a prize list aimed at rewarding architectural creations in the nouvelle-aquitaine region. The identity system inspired by the classification into different categories: S, M, L, XL. Based on adaptability, games of scale and construction revolving around a variable typography offering a playground.
-        </p>
       </div>
     </section>
 
@@ -475,5 +532,96 @@ The PRAd’A (Palmarès Rédional d'architecture en Nouvelle-Aquitaine) is a pri
 });
     </script>
     
+  <script>
+    /* ── FOOTER : apparition des textes, comme le header de l'accueil ──
+       Chaque texte se révèle de gauche à droite, tous démarrent ensemble. */
+    (function () {
+      const START = 0.15, SWEEP = 0.5;   // mêmes réglages que le header (s)
+      const footer = document.getElementById('s-footer');
+      if (!footer || !('IntersectionObserver' in window)) return;
+
+      function split(node, chars) {
+        [...node.childNodes].forEach(child => {
+          if (child.nodeType === 1) { split(child, chars); return; }
+          if (child.nodeType !== 3) return;
+          const frag = document.createDocumentFragment();
+          child.textContent.trim().split(/\s+/).forEach((w, i) => {
+            if (!w) return;
+            if (i) frag.appendChild(document.createTextNode(' '));
+            const word = document.createElement('i');
+            word.className = 'fw';
+            for (const ch of w) {
+              const c = document.createElement('i');
+              c.className = 'fc';
+              c.textContent = ch;
+              word.appendChild(c);
+              chars.push(c);
+            }
+            frag.appendChild(word);
+          });
+          child.replaceWith(frag);
+        });
+      }
+
+      footer.querySelectorAll('.footer-label, .footer-link, .footer-meta > span').forEach(el => {
+        const chars = [];
+        if (el.tagName === 'A') el.setAttribute('aria-label', el.textContent.trim());
+        split(el, chars);
+        chars.forEach((c, i) => {
+          c.style.transitionDelay = (START + (i / Math.max(1, chars.length - 1)) * SWEEP).toFixed(3) + 's';
+        });
+      });
+
+      // Le haut et le bas du footer se lancent chacun à leur arrivée à l'écran
+      const io = new IntersectionObserver(entries => entries.forEach(e => {
+        if (!e.isIntersecting) return;
+        io.unobserve(e.target);
+        document.fonts.ready.then(() => requestAnimationFrame(() => e.target.classList.add('in')));
+      }), { threshold: 0.5 });
+      footer.querySelectorAll('.footer-grid, .footer-meta').forEach(el => io.observe(el));
+    })();
+  </script>
+
+  <script>
+    /* ── TITRE DU PROJET : même apparition que dans Selected Works, à l'arrivée à l'écran ── */
+    (function () {
+      const START = 0.15, SWEEP = 0.5;   // mêmes réglages que Selected Works (s)
+      const title = document.querySelector('.meta-title');
+      if (!title || !('IntersectionObserver' in window)) return;
+
+      const text = title.textContent.trim();
+      const chars = [];
+      const el = cls => { const e = document.createElement('span'); e.className = cls; return e; };
+      title.setAttribute('aria-label', text);
+      title.textContent = '';
+      text.split(/\s+/).forEach((w, i) => {
+        if (i) title.appendChild(document.createTextNode(' '));
+        const word = el('tw');
+        word.setAttribute('aria-hidden', 'true');
+        for (const ch of w) {
+          const box = el('tc'), inner = el('ti');
+          inner.textContent = ch;
+          box.appendChild(inner);
+          word.appendChild(box);
+          chars.push(inner);
+        }
+        title.appendChild(word);
+      });
+      chars.forEach((c, i) => {
+        c.style.transitionDelay = (START + (i / Math.max(1, chars.length - 1)) * SWEEP).toFixed(3) + 's';
+      });
+
+      const io = new IntersectionObserver(entries => {
+        if (!entries.some(e => e.isIntersecting)) return;
+        io.disconnect();
+        document.fonts.ready.then(() => {
+          requestAnimationFrame(() => title.classList.add('in'));
+          setTimeout(() => title.classList.add('done'), (START + SWEEP + 1.3) * 1000);
+        });
+      }, { threshold: 0.5 });
+      io.observe(title);
+    })();
+  </script>
+
 </body>
 </html>

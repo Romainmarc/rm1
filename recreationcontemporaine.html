@@ -11,9 +11,9 @@
 
   <style>
     @font-face {
-  font-family: 'MFBeachClub';
-  src: url('fonts/MFBeachClubVF.ttf') format('truetype');
-  font-weight: 100 700;
+  font-family: 'Switzer';
+  src: url('fonts/Switzer-Variable.ttf') format('truetype');
+  font-weight: 100 900;
   font-style: normal;
 }
 
@@ -26,7 +26,7 @@
     html, body {
       height: 100%;
       background: #ededed;
-      font-family: 'MFBeachClub', sans-serif;
+      font-family: 'Switzer', sans-serif;
       color: #1A1A1A;
       -webkit-text-size-adjust: 100%;
     }
@@ -47,13 +47,16 @@
     }
 
     .nav-logo {
-      font-size: 15px;
+      font-size: 12px;
       letter-spacing: 0;
       color: #ffffff;
       text-decoration: none;
       text-transform: uppercase;
       pointer-events: all;
+      transition: opacity 0.2s ease;
     }
+
+    .nav-logo:hover { opacity: 0.5; }
 
     .nav-center {
       position: absolute;
@@ -68,7 +71,7 @@
     }
 
     .nav-link {
-      font-size: 15px;
+      font-size: 12px;
       letter-spacing: 0;
       color: #ffffff;
       text-decoration: none;
@@ -118,21 +121,61 @@
     }
 
     .meta-row {
+      row-gap: 15px;   /* une ligne vide, comme entre deux paragraphes */
       display: grid;
       grid-template-columns: 25vw 25vw 1fr;
     }
 
     .meta-label {
-      font-size: 15px;
+      line-height: 1.25;
+      font-size: 12px;
       letter-spacing: 0em;
       color: #999;
     }
 
     .meta-desc {
-      font-size: 15px;
-      color: #555;
-      line-height: 1;
+      font-size: 12px;
+      color: #1A1A1A;
+      line-height: 1.25;
       max-width: 900px;
+    }
+
+    /* Même taille que les titres de Selected Works */
+    .meta-title {
+      font-size: clamp(36px, 1.4vw, 96px);
+      font-weight: 400;
+      line-height: 1.05;
+      color: #1A1A1A;
+    }
+
+    /* Sur ordinateur : titre à gauche ; à droite, la description puis les indications */
+    @media (min-width: 769px) {
+      .meta-row {
+        grid-template-columns: 50vw 1fr;
+        grid-template-rows: auto auto 1fr;
+        row-gap: 15px;
+      }
+      .meta-title { grid-column: 1; grid-row: 1 / span 3; align-self: start; padding-right: 20px; margin-top: -2px; }
+      .meta-desc { grid-column: 2; }
+      .meta-label { grid-column: 2; line-height: 1.25; }
+      .meta-label:empty { display: none; }
+    }
+    @media (max-width: 768px) {
+      .meta-title { font-size: clamp(17px, 5.5vw, 28px); }
+    }
+
+    /* Titre : même apparition que dans Selected Works (lettres qui montent, de gauche à droite) */
+    .meta-title .tw { display: inline-block; white-space: nowrap; }
+    .meta-title .tc { display: inline-block; clip-path: inset(-0.5em -0.3em -0.3em -0.3em); }
+    .meta-title .ti {
+      display: inline-block;
+      transform: translateY(160%);
+      transition: transform 1.1s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .meta-title.in .ti { transform: translateY(0); }
+    .meta-title.done .tc { clip-path: none; }
+    @media (prefers-reduced-motion: reduce) {
+      .meta-title .ti { transform: none; transition: none; }
     }
 
     /* ══════════════════════════════
@@ -171,7 +214,7 @@
       object-fit: cover;
       display: block;
       background: #d0d0d0;
-        border-radius: 8px;
+      border-radius: 8px;
     }
 
     .col-1      .grid-img { height: 100vh; }
@@ -205,15 +248,15 @@
   width: 80vw;
   aspect-ratio: 16 / 9;
   background: #aaa;
-  border-radius: 2px;
   object-fit: cover;
+  border-radius: 2px;
 }
       
           /* ══════════════════════════════
        SECTION 5 — FOOTER (Swiss)
     ══════════════════════════════ */
     #s-footer {
-      height: 66vh;
+      min-height: 240px;
       background: #ffffff;
       padding: 20px 20px 16px;
       display: flex;
@@ -228,8 +271,8 @@
     }
 
     .footer-label {
-      font-size: 15px;
-      letter-spacing: 0.08em;
+      font-size: 12px;
+      letter-spacing: 0;
       color: #999;
     }
 
@@ -239,14 +282,92 @@
     }
 
     .footer-link {
-      font-size: 15px;
+      font-size: 12px;
       letter-spacing: 0;
       color: #999;
       text-decoration: none;
-      transition: opacity 0.2s ease;
+      transition: color 0.2s ease;
     }
 
-    .footer-link:hover { opacity: 0.5; }
+    .footer-link:hover { color: #1A1A1A; }
+
+    /* Fin de page : navigation + footer. Le footer s'étire pour que, tout en bas,
+       la dernière image s'arrête à 75 % de la hauteur de l'écran (10px : marge de la grille) */
+    .page-end {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      min-height: calc(75vh - 10px);
+      min-height: calc(75svh - 10px);
+    }
+    .page-end #s-footer { flex: 1 0 auto; }
+
+    /* Navigation : projet suivant */
+    .project-nav {
+      position: relative;
+      z-index: 1;
+      background: #ffffff;
+      padding: 80px 20px 58px;   /* même vide visuel au-dessus de « Next » et sous le titre */
+      display: grid;
+    }
+    .project-nav-link {
+      font-size: clamp(72px, 2.8vw, 192px);   /* 2x les titres de Selected Works */
+      line-height: 1.05;
+      color: #1A1A1A;
+      text-decoration: none;
+      justify-self: start;
+      transition: color 0.3s ease;
+    }
+    .project-nav-link.next { justify-self: end; text-align: right; }
+    .project-nav-link .dir {
+      display: block;
+      font-size: 12px;
+      line-height: 1.25;
+      margin-bottom: 6px;
+    }
+    .project-nav-link:hover,
+    .project-nav-link:focus-visible { color: #999; }
+
+    /* Apparition : comme le header de l'accueil et le footer */
+    .project-nav-link .word { display: inline-block; white-space: nowrap; }
+    .project-nav-link .char {
+      display: inline-block;
+      clip-path: inset(-0.5em -0.3em -0.3em -0.3em);
+    }
+    .project-nav-link .ci {
+      display: inline-block;
+      transform: translateY(145%);
+      transition: transform 1.1s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .project-nav.in .ci { transform: translateY(0); }
+    .project-nav.done .char { clip-path: none; }
+    @media (prefers-reduced-motion: reduce) {
+      .project-nav-link .ci { transform: none; transition: none; }
+    }
+    @media (max-width: 768px) {
+      .project-nav { padding: 50px 16px 34px; }
+      .project-nav-link { font-size: clamp(34px, 11vw, 56px); }
+    }
+
+    /* Footer : apparition comme le header de l'accueil — pas de fondu,
+       les lettres glissent depuis le bas, masquées par la ligne du texte */
+    #s-footer .fw {
+      display: inline-block;
+      white-space: nowrap;
+      font-style: normal;
+      clip-path: inset(0 -0.1em);
+    }
+    #s-footer .fc {
+      display: inline-block;
+      font-style: normal;
+      transform: translateY(110%);
+      transition: transform 1.1s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    #s-footer .in .fc { transform: translateY(0); }
+    @media (prefers-reduced-motion: reduce) {
+      #s-footer .fc { transform: none; transition: none; }
+    }
 
     .footer-meta {
       display: flex;
@@ -257,7 +378,7 @@
 
     .footer-meta span {
       font-size: 12px;
-      letter-spacing: 0.08em;
+      letter-spacing: 0;
       color: #999;
     }
 
@@ -280,14 +401,14 @@
       #s-meta { padding: 20px 16px 80px; }
       .meta-row {
         grid-template-columns: 1fr;
-        row-gap: 16px;
+        row-gap: 15px;
       }
       .meta-label {
         font-size: 12px;
-        line-height: 1.2;
+        line-height: 1.25;
       }
       .meta-desc {
-        font-size: 14px;
+        font-size: 12px;
         line-height: 1.25;
         max-width: none;
       }
@@ -321,7 +442,7 @@
       /* FOOTER : free height, 2×2 columns */
       #s-footer {
         height: auto;
-        min-height: 66svh;
+        min-height: 0;
         padding: 20px 16px 16px;
         gap: 60px;
       }
@@ -362,12 +483,14 @@
     <!-- ── 2 : META ── -->
     <section id="s-meta">
       <div class="meta-row">
+        <h2 class="meta-title">Re-Création contemporaine</h2>
+        <p class="meta-desc">
+This book questions the different creative processes rooted in the history of typography. It looks at how that history is extended and preserved through the ages, whether by adapting old typefaces or through broader creations that refer directly to a movement.<br><br>
+Reproductions of early printed pages sit alongside the text and enlarged letterforms. Read together, they show how a shape can be kept, revived or transformed, and where the line runs between restoring a typeface and drawing a new one.<br><br>
+The object itself stays restrained, with uncoated paper, a glued square back and pages printed in black. Only the fluorescent orange edges break this sobriety, and they reveal themselves as the book is opened and handled.
+        </p>
         <span class="meta-label">Book design</span>
         <span class="meta-label">170 × 246 mm <br> 128 pages <br> Cover 250gr/m2 <br> Uncoated paper 80gr/m2 <br> Glued square back <br> Fluorescent orange jaspage</span>
-        <p class="meta-desc">
-This book questions the different creative processes that are anchored in an extension of the history of typography by allowing its conservation, through the ages, by adapting old typographic characters or by larger creations that refer directly to a current.
-<br>
-        </p>
       </div>
     </section>
 
@@ -416,6 +539,11 @@ This book questions the different creative processes that are anchored in an ext
 </section>
       
        <!-- ── 5 : FOOTER ── -->
+    <div class="page-end">
+    <section role="navigation" class="project-nav" aria-label="Next project">
+      <a href="beachclub.html" class="project-nav-link next" rel="next"><span class="dir">Next</span><span class="name">MF Beach Club</span></a>
+    </section>
+
     <footer id="s-footer">
       <div class="footer-grid">
         <span class="footer-label">Romain Marc</span>
@@ -435,8 +563,154 @@ This book questions the different creative processes that are anchored in an ext
         <span>All right reserved. ©Romain Marc 2026, Paris</span>
       </div>
     </footer>
+    </div>
 
   </div>
     
+  <script>
+    /* ── NAVIGATION ENTRE PROJETS : apparition au défilement ── */
+    (function () {
+      const START = 0.15, SWEEP = 0.5;   // mêmes réglages que le header et le footer (s)
+      const nav = document.querySelector('.project-nav');
+      if (!nav || !('IntersectionObserver' in window)) return;
+
+      function make(cls, text) {
+        const el = document.createElement('i');
+        el.className = cls;
+        el.style.fontStyle = 'normal';
+        if (text) el.textContent = text;
+        return el;
+      }
+
+      nav.querySelectorAll('.project-nav-link').forEach(link => {
+        const parts = [...link.children];
+        link.setAttribute('aria-label', parts.map(p => p.textContent.trim()).join(' : '));
+        parts.forEach(part => {
+          const words = part.textContent.trim().split(/\s+/);
+          part.textContent = '';
+          part.setAttribute('aria-hidden', 'true');
+          words.forEach((w, i) => {
+            if (i) part.appendChild(document.createTextNode(' '));
+            const word = make('word');
+            for (const ch of w) {
+              const box = make('char');
+              box.appendChild(make('ci', ch));
+              word.appendChild(box);
+            }
+            part.appendChild(word);
+          });
+        });
+      });
+
+      const io = new IntersectionObserver(entries => {
+        if (!entries.some(e => e.isIntersecting)) return;
+        io.disconnect();
+        document.fonts.ready.then(() => {
+          // Chaque texte garde son balayage interne, mais tous démarrent ensemble
+          nav.querySelectorAll('.dir, .name').forEach(part => {
+            const chars = part.querySelectorAll('.ci');
+            chars.forEach((c, i) => {
+              c.style.transitionDelay = (START + (i / Math.max(1, chars.length - 1)) * SWEEP).toFixed(3) + 's';
+            });
+          });
+          requestAnimationFrame(() => nav.classList.add('in'));
+          setTimeout(() => nav.classList.add('done'), (START + SWEEP + 1.3) * 1000);
+        });
+      }, { threshold: 0.5 });
+      io.observe(nav);
+    })();
+  </script>
+
+  <script>
+    /* ── FOOTER : apparition des textes, comme le header de l'accueil ──
+       Chaque texte se révèle de gauche à droite, tous démarrent ensemble. */
+    (function () {
+      const START = 0.15, SWEEP = 0.5;   // mêmes réglages que le header (s)
+      const footer = document.getElementById('s-footer');
+      if (!footer || !('IntersectionObserver' in window)) return;
+
+      function split(node, chars) {
+        [...node.childNodes].forEach(child => {
+          if (child.nodeType === 1) { split(child, chars); return; }
+          if (child.nodeType !== 3) return;
+          const frag = document.createDocumentFragment();
+          child.textContent.trim().split(/\s+/).forEach((w, i) => {
+            if (!w) return;
+            if (i) frag.appendChild(document.createTextNode(' '));
+            const word = document.createElement('i');
+            word.className = 'fw';
+            for (const ch of w) {
+              const c = document.createElement('i');
+              c.className = 'fc';
+              c.textContent = ch;
+              word.appendChild(c);
+              chars.push(c);
+            }
+            frag.appendChild(word);
+          });
+          child.replaceWith(frag);
+        });
+      }
+
+      footer.querySelectorAll('.footer-label, .footer-link, .footer-meta > span').forEach(el => {
+        const chars = [];
+        if (el.tagName === 'A') el.setAttribute('aria-label', el.textContent.trim());
+        split(el, chars);
+        chars.forEach((c, i) => {
+          c.style.transitionDelay = (START + (i / Math.max(1, chars.length - 1)) * SWEEP).toFixed(3) + 's';
+        });
+      });
+
+      // Le haut et le bas du footer se lancent chacun à leur arrivée à l'écran
+      const io = new IntersectionObserver(entries => entries.forEach(e => {
+        if (!e.isIntersecting) return;
+        io.unobserve(e.target);
+        document.fonts.ready.then(() => requestAnimationFrame(() => e.target.classList.add('in')));
+      }), { threshold: 0.5 });
+      footer.querySelectorAll('.footer-grid, .footer-meta').forEach(el => io.observe(el));
+    })();
+  </script>
+
+  <script>
+    /* ── TITRE DU PROJET : même apparition que dans Selected Works, à l'arrivée à l'écran ── */
+    (function () {
+      const START = 0.15, SWEEP = 0.5;   // mêmes réglages que Selected Works (s)
+      const title = document.querySelector('.meta-title');
+      if (!title || !('IntersectionObserver' in window)) return;
+
+      const text = title.textContent.trim();
+      const chars = [];
+      const el = cls => { const e = document.createElement('span'); e.className = cls; return e; };
+      title.setAttribute('aria-label', text);
+      title.textContent = '';
+      text.split(/\s+/).forEach((w, i) => {
+        if (i) title.appendChild(document.createTextNode(' '));
+        const word = el('tw');
+        word.setAttribute('aria-hidden', 'true');
+        for (const ch of w) {
+          const box = el('tc'), inner = el('ti');
+          inner.textContent = ch;
+          box.appendChild(inner);
+          word.appendChild(box);
+          chars.push(inner);
+        }
+        title.appendChild(word);
+      });
+      chars.forEach((c, i) => {
+        c.style.transitionDelay = (START + (i / Math.max(1, chars.length - 1)) * SWEEP).toFixed(3) + 's';
+      });
+
+      const io = new IntersectionObserver(entries => {
+        if (!entries.some(e => e.isIntersecting)) return;
+        io.disconnect();
+        document.fonts.ready.then(() => {
+          requestAnimationFrame(() => title.classList.add('in'));
+          setTimeout(() => title.classList.add('done'), (START + SWEEP + 1.3) * 1000);
+        });
+      }, { threshold: 0.5 });
+      io.observe(title);
+    })();
+  </script>
+
 </body>
 </html>

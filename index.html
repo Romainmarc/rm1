@@ -11,15 +11,9 @@
 
   <style>
     @font-face {
-      font-family: 'MFBeachClub';
-      src: url('fonts/MFBeachClub-Regular.ttf') format('truetype');
-      font-weight: normal;
-      font-style: normal;
-    }
-    @font-face {
-      font-family: 'MFBeachClubVF';
-      src: url('fonts/MFBeachClubVF.ttf') format('truetype');
-      font-weight: 100 700;
+      font-family: 'Switzer';
+      src: url('fonts/Switzer-Variable.ttf') format('truetype');
+      font-weight: 100 900;
       font-style: normal;
     }
 
@@ -33,7 +27,7 @@
       height: 100%;
       overflow: hidden;
       background: #ffffff;
-      font-family: 'MFBeachClub', sans-serif;
+      font-family: 'Switzer', sans-serif;
       color: #1A1A1A;
       -webkit-text-size-adjust: 100%;
     }
@@ -77,6 +71,7 @@
       align-items: center;
       padding: 0 28px;
       z-index: 20;
+      mix-blend-mode: difference; /* texte inversé selon le fond */
       transition: top 1s cubic-bezier(0.65, 0, 0.35, 1),
                   transform 1s cubic-bezier(0.65, 0, 0.35, 1);
     }
@@ -87,12 +82,15 @@
     }
 
     .nav-logo {
-      font-size: 15px;
+      font-size: 12px;
       letter-spacing: 0;
-      color: #1A1A1A;
+      color: #ffffff;
       text-decoration: none;
       text-transform: uppercase;
+      transition: opacity 0.2s ease;
     }
+
+    .nav-logo:hover { opacity: 0.45; }
 
     .nav-center {
       position: absolute;
@@ -105,9 +103,9 @@
     }
 
     .nav-link {
-      font-size: 15px;
+      font-size: 12px;
       letter-spacing: 0;
-      color: #1A1A1A;
+      color: #ffffff;
       text-decoration: none;
       text-transform: uppercase;
       transition: opacity 0.2s ease;
@@ -156,8 +154,8 @@
       transform: translate(-50%, -50%) scale(1);
       transition: opacity 0s ease, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
       z-index: 5;
-      border-radius: 2px;
       will-change: opacity, transform;
+      border-radius: 2px;
     }
 
     .scatter-img.visible {
@@ -184,7 +182,7 @@
     }
 
     .work-title {
-      font-family: 'MFBeachClubVF', sans-serif;
+      font-family: 'Switzer', sans-serif;
       font-size: clamp(36px, 1.4vw, 96px);
       font-weight: 400;
       color: #1A1A1A;
@@ -196,16 +194,11 @@
       text-align: center;
       opacity: 0.25;
       letter-spacing: 0em;
-      font-variation-settings: 'wght' 400, 'SRFS' 0, 'STCL' 0;
-      transition: opacity 0.3s ease,
-                  font-variation-settings 0.55s cubic-bezier(0.16, 1, 0.3, 1),
-                  letter-spacing 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+      transition: opacity 0.3s ease;
     }
 
     .work-title:hover {
       opacity: 1;
-      font-variation-settings: 'wght' 400, 'SRFS' 100, 'STCL' 0;
-      letter-spacing: 0.08em;
     }
 
     /* Apparition : les lettres entrent par le bas, de gauche à droite, sans fondu.
@@ -248,56 +241,60 @@
     }
 
     .content {
+      /* Le texte défile derrière le header, dont la couleur s'inverse */
       position: absolute;
       top: 0;
       left: 0;
       right: 0;
       bottom: 0;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      padding: 0 28px;
+      padding: 100px 28px 40px;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      scrollbar-width: none;
     }
+    .content::-webkit-scrollbar { display: none; }
 
-    /* Deux colonnes : la biographie à gauche, et à droite les distinctions
-       (recognitions) puis le contact. La colonne de droite commence
-       exactement au milieu de l'écran, texte ferré à gauche. */
+    /* À gauche : biographie, distinctions puis services. À droite (à partir du
+       milieu de l'écran) : contact, qui reste en place pendant le défilement. */
     .info-grid {
       display: grid;
       grid-template-columns: calc(50vw - 28px) 1fr;
+      row-gap: 60px;
       align-items: start;
     }
 
-    .info-right {
-      display: flex;
-      flex-direction: column;
-      gap: 120px;
-    }
-
+    /* Même taille que les titres de Selected Works */
     .bio,
     .recognitions,
+    .services,
     .contact {
-      font-size: clamp(12px, 1.4vw, 15px);
-      line-height: 1;
+      grid-column: 1;
+      font-size: clamp(36px, 1.4vw, 96px);
+      line-height: 1.05;
       font-weight: 400;
       color: #1A1A1A;
       text-align: left;
+      padding-right: 48px;
     }
 
-    .bio {
-      padding-right: 48px;
+    .bio p + p { margin-top: 1.05em; }
+
+    .contact {
+      grid-column: 2;
+      grid-row: 1 / span 3;
+      position: sticky;
+      top: 0;   /* la marge haute de .content s'ajoute déjà */
+      padding-right: 0;
     }
 
     .contact a {
       color: inherit;
       text-decoration: none;
-      transition: opacity 0.3s ease;
-      opacity: 1;
+      transition: color 0.2s ease;
     }
 
-    .contact a:hover {
-      opacity: 1;
-    }
+    .contact a:hover,
+    .contact a:focus-visible { color: #999; }
 
     /* ══════════════════════════════
        ANIMATION D'APPARITION DES TEXTES
@@ -368,16 +365,14 @@
 
     .ich {
       display: inline-block;
-      opacity: 0;
       /* départ assez bas pour être caché sous le masque du mot */
       transform: translate3d(0, calc(100% + 0.65em), 0);
-      transition: transform 1.1s cubic-bezier(0.16, 1, 0.3, 1),
-                  opacity 0.6s ease;
+      transition: transform 1.1s cubic-bezier(0.16, 1, 0.3, 1);
       backface-visibility: hidden;
     }
 
     /* Une seule classe sur le bloc lance toutes les lettres (un seul recalcul de style) */
-    .info-text.play .ich { opacity: 1; transform: translate3d(0, 0, 0); }
+    .info-text.play .ich { transform: translate3d(0, 0, 0); }
 
     /* Animation terminée : masques retirés, lettres « aplaties » (texte net) */
     .info-text.done .word { overflow: visible; }
@@ -418,31 +413,29 @@
         padding: 2px 0;
       }
 
-      /* INFORMATION — tighter spacing, left-aligned contact,
-         scrolls if the screen is short */
+      /* INFORMATION */
       .content {
-        padding: 76px 16px 64px;
-        justify-content: center;
-        justify-content: safe center;
-        overflow-y: auto;
+        padding: 84px 16px 32px;
       }
 
-      /* Sur téléphone : une seule colonne — biographie, distinctions, contact */
+      /* Sur téléphone : une seule colonne, contact à la fin */
       .info-grid {
         grid-template-columns: 1fr;
         row-gap: 40px;
-        flex-shrink: 0;
       }
-
-      .info-right { gap: 40px; }
-
-      .bio { padding-right: 0; }
 
       .bio,
       .recognitions,
+      .services,
       .contact {
-        font-size: 13px;
-        line-height: 1.25;
+        font-size: clamp(17px, 5.5vw, 28px);
+        padding-right: 0;
+      }
+
+      .contact {
+        grid-column: 1;
+        grid-row: auto;
+        position: static;
       }
     }
   </style>
@@ -514,25 +507,25 @@
       <div class="content">
         <div class="info-grid">
 
-          <!-- Colonne gauche : biographie -->
-          <p class="bio info-text">Paris-based graphic designer, I collaborate to develop distinctive visual identities and creative systems. From initial concept and strategic thinking to art direction and final execution, I take a holistic approach to design, combining a strong sensitivity to typography, visual language, and detail with a clear understanding of each project’s objectives.<br><br>Co-founder of Milletype Foundry, an independent type foundry established with Corentin Echivard, focusing on contemporary type design and bespoke typographic solutions.</p>
+          <!-- Colonne gauche : biographie, distinctions, services -->
+          <div class="bio">
+            <p class="info-text">I am a graphic and type designer based in Paris. My work spans visual identity, book design, packaging and typefaces.</p>
+            <p class="info-text">I follow each project from first concept and strategic thinking through art direction to final execution. Typography sits at the centre of that process, alongside close attention to visual language, to detail and to what each project sets out to achieve. I often work in collaboration with other designers and studios.</p>
+            <p class="info-text">I co-founded Milletype Foundry with Corentin Echivard. Our independent foundry publishes contemporary typefaces, among them MF Beach Club and MF Corinthe, and designs bespoke typographic solutions.</p>
+          </div>
 
-          <!-- Colonne droite : distinctions, puis contact plus bas -->
-          <div class="info-right">
-            <p class="recognitions info-text">Slanted Support independent type II, 2025<br>Type01 #10, 2025<br>Puces Typos #15, 2024<br>Speaker at By Machine of loving grace<br>Featured online on Étapes<br>Featured online on Ephemerides.Fun</p>
+          <p class="recognitions info-text">Slanted Support independent type II, 2025<br>Type01 #10, 2025<br>Puces Typos #15, 2024<br>Speaker at By Machine of loving grace<br>Featured online on Étapes<br>Featured online on Ephemerides.Fun</p>
 
-            <div class="contact info-text">
-              <a href="tel:+33631411465">+33(0)6.31.41.14.65</a><br>
-              <a href="mailto:hello@romainmarc.fr">hello@romainmarc.fr</a><br>
-              <span>Paris</span>
-            </div>
+          <p class="services info-text">Art Direction<br>Graphic Design<br>Visual Identity<br>Editorial &amp; Print<br>Packaging<br>Campaigns<br>Scenography</p>
+
+          <!-- Colonne droite : contact, fixe pendant le défilement -->
+          <div class="contact info-text">
+            <a href="mailto:hello@romainmarc.fr">hello@romainmarc.fr</a><br>
+            <a href="tel:+33631411465">+33(0)6.31.41.14.65</a><br>
+            <span>Paris, France</span>
           </div>
 
         </div>
-      </div>
-
-      <div class="tagline">
-        <span>GRAPHIC &amp; TYPE DESIGN</span>
       </div>
 
     </section>
@@ -554,7 +547,6 @@
     function revealInfoContent() {
       if (infoRevealed) return;
       infoRevealed = true;
-      if (window.playInfoTagline) window.playInfoTagline();
       if (window.playInfoText) window.playInfoText();
     }
 
@@ -769,7 +761,6 @@
 
       const taglines = [...document.querySelectorAll('.tagline > span')].map(split);
       const homeTagline = taglines[0] || [];
-      const infoTagline = taglines[1] || [];
 
       document.fonts.ready.then(() => requestAnimationFrame(() => {
         // Header : « ROMAIN MARC », « SELECTED WORKS » et « INFORMATION » se révèlent en même temps
@@ -782,25 +773,18 @@
         // Tagline de l'accueil : vague de gauche à droite sur toute la largeur
         play(homeTagline, START);
       }));
-
-      // Tagline de la section Information : au premier affichage de la section
-      let played = false;
-      window.playInfoTagline = () => {
-        if (played) return;
-        played = true;
-        setTimeout(() => play(infoTagline, 0), 300);
-      };
     })();
   </script>
 
   <script>
     /* ══════════════════════════════
        SELECTED WORKS — apparition des titres
-       Les lettres entrent par le bas, sans fondu, de gauche à droite : celles de gauche
-       arrivent d'abord, celles de droite ensuite. Jouée une fois le défilement automatique terminé.
+       Même animation que le header de l'accueil : chaque titre se révèle de gauche
+       à droite, tous démarrent ensemble. Jouée une fois le défilement automatique terminé.
     ══════════════════════════════ */
     (function () {
-      const SPREAD = 1.0;      // durée (s) du balayage gauche → droite sur toute la largeur
+      const START = 0.15;      // délai avant la première lettre (s)
+      const SWEEP = 0.5;       // durée (s) du balayage gauche → droite dans chaque titre
       const FALLBACK = 1200;   // sécurité (ms) si l'événement de fin de glissement n'arrive pas
 
       function split(el) {
@@ -827,14 +811,12 @@
       const rows = titles.map(split);
 
       function reveal() {
-        const w = window.innerWidth || 1;
-        rows.forEach(chars => chars.forEach(({ box, inner }) => {
-          const x = Math.max(0, Math.min(1, box.getBoundingClientRect().left / w));
-          inner.style.transitionDelay = (x * SPREAD).toFixed(3) + 's';
+        rows.forEach(chars => chars.forEach(({ inner }, i) => {
+          inner.style.transitionDelay = (START + (i / Math.max(1, chars.length - 1)) * SWEEP).toFixed(3) + 's';
         }));
         requestAnimationFrame(() => rows.forEach(chars => chars.forEach(({ box }) => box.classList.add('in'))));
         // Fin de l'animation : on retire les masques
-        setTimeout(() => titles.forEach(t => t.classList.add('done')), (SPREAD + 1.1 + 0.2) * 1000);
+        setTimeout(() => titles.forEach(t => t.classList.add('done')), (START + SWEEP + 1.1 + 0.2) * 1000);
       }
 
       // Se lance une fois le défilement automatique de la page terminé
@@ -867,11 +849,55 @@
        sur toute la largeur. Jouée une fois la section Information arrivée à l'écran.
     ══════════════════════════════ */
     (function () {
-      const SPREAD = 1.0;      // durée (s) du balayage gauche → droite sur toute la largeur
+      const START = 0.15;    // délai avant la première lettre (s)
+      const SWEEP = 0.5;     // durée (s) du balayage gauche → droite à l'intérieur de chaque ligne
+      const STEP  = 0.4;     // décalage (s) entre deux sections de texte
       const FALLBACK = 1200;   // sécurité (ms) si l'événement de fin de glissement n'arrive pas
 
       const blocks = [...document.querySelectorAll('.info-text')];
       const chars = [];
+
+      // Comme le header : chaque ligne se révèle de gauche à droite. Les textes visibles
+      // d'emblée se suivent dans l'ordre de lecture (haut → bas, gauche → droite) ; les
+      // autres se lancent en arrivant à l'écran. Lectures d'abord, écritures ensuite.
+      const scroller = document.querySelector('.content');
+      let order = [];
+      function setDelays() {
+        const lines = new Map();
+        const pos = blocks.map(b => b.getBoundingClientRect());
+        const bottom = scroller.getBoundingClientRect().bottom;
+        order = blocks.map((_, i) => i)
+          .filter(i => pos[i].top < bottom - 20)
+          .sort((a, b) => Math.abs(pos[a].top - pos[b].top) > 5 ? pos[a].top - pos[b].top : pos[a].left - pos[b].left);
+        chars.forEach(c => {
+          const block = blocks.findIndex(b => b.contains(c));
+          const key = block + ':' + Math.round(c.parentNode.getBoundingClientRect().top);
+          if (!lines.has(key)) lines.set(key, []);
+          lines.get(key).push(c);
+        });
+        lines.forEach((line, key) => line.forEach((c, i) => {
+          const base = START + Math.max(0, order.indexOf(parseInt(key, 10))) * STEP;
+          c.style.transitionDelay = (base + (i / Math.max(1, line.length - 1)) * SWEEP).toFixed(3) + 's';
+        }));
+      }
+
+      function show(b) {
+        b.classList.add('play');
+        // Fin de l'animation : on retire les masques
+        const wait = Math.max(0, order.indexOf(blocks.indexOf(b))) * STEP;
+        setTimeout(() => b.classList.add('done'), (START + wait + SWEEP + 1.1 + 0.15) * 1000);
+      }
+
+      function start() {
+        const first = order.map(i => blocks[i]);
+        first.forEach(show);
+        const io = new IntersectionObserver(entries => entries.forEach(e => {
+          if (!e.isIntersecting) return;
+          io.unobserve(e.target);
+          show(e.target);
+        }), { root: scroller, rootMargin: '0px 0px -40px 0px' });
+        blocks.filter(b => !first.includes(b)).forEach(b => io.observe(b));
+      }
 
       // Découpe récursivement les nœuds texte en mots (insécables) puis en lettres
       function split(node) {
@@ -911,20 +937,12 @@
          jamais pendant le glissement de page. Toutes les positions sont lues
          d'abord, puis tous les délais sont écrits : on évite d'alterner
          lecture/écriture, qui forçait un recalcul de la page à chaque lettre. */
-      let maxDelay = 0;
       let played = false;
       let computed = false;
       function computeDelays() {
         if (played) return;
         computed = true;
-        const w = window.innerWidth || 1;
-        const xs = chars.map(c => c.getBoundingClientRect().left);   // lectures
-        maxDelay = 0;
-        chars.forEach((c, i) => {                                     // écritures
-          const d = Math.max(0, Math.min(1, xs[i] / w)) * SPREAD;
-          if (d > maxDelay) maxDelay = d;
-          c.style.transitionDelay = d.toFixed(3) + 's';
-        });
+        setDelays();
       }
       document.fonts.ready.then(() => requestAnimationFrame(computeDelays));
       let resizeTimer;
@@ -935,10 +953,7 @@
 
       function reveal() {
         if (matchMedia('(prefers-reduced-motion: reduce)').matches) { finish(); return; }
-        // Une seule classe par bloc déclenche toutes les lettres
-        requestAnimationFrame(() => blocks.forEach(b => b.classList.add('play')));
-        // Fin réelle de l'animation (dernière lettre) : on retire les masques
-        setTimeout(finish, (maxDelay + 1.1 + 0.15) * 1000);
+        requestAnimationFrame(start);
       }
 
       window.playInfoText = () => {
