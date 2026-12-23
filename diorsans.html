@@ -270,9 +270,14 @@
       gap: 13px;
     }
 
+    /* La grille recouvre d'un pixel la section au-dessus : sans cela, un filet blanc
+       apparaît entre les deux fonds noirs quand leur hauteur n'est pas un nombre entier de pixels */
+    #s-full + #s-grid { margin-top: -1px; border-top: 1px solid #000000; }
+
     #s-full .grid-img {
       height: calc(100vh - 26px);
       object-fit: cover;
+      background: transparent;
     }
 
     /* ══════════════════════════════
