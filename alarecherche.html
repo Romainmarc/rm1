@@ -324,8 +324,8 @@
       z-index: 1;
       display: flex;
       flex-direction: column;
-      min-height: 75vh;
-      min-height: 75svh;
+      min-height: calc(75vh - 10px);
+      min-height: calc(75svh - 10px);
     }
     .page-end #s-footer { flex: 1 0 auto; }
 
@@ -334,7 +334,7 @@
       position: relative;
       z-index: 1;
       background: #ffffff;
-      padding: 90px 20px 58px;   /* même vide visuel au-dessus de « Next » et sous le titre */
+      padding: 80px 20px 58px;   /* même vide visuel au-dessus de « Next » et sous le titre */
       display: grid;
     }
     .project-nav-link {
@@ -377,7 +377,7 @@
       .project-nav-link .ci { transform: none; transition: none; }
     }
     @media (max-width: 768px) {
-      .project-nav { padding: 60px 16px 34px; }
+      .project-nav { padding: 50px 16px 34px; }
       .project-nav-link { font-size: clamp(34px, 11vw, 56px); }
       .project-nav-link .dir { margin-bottom: 0; }
     }
@@ -586,20 +586,19 @@ The graphic treatment stays deliberately sparse: a single grid, mirror layouts a
                       <div class="grid-row col-2">
     <video class="grid-img" src="links/alarecherche/AiesR1FkAubMlepGMZwcQTias.mp4" autoplay muted loop playsinline preload="metadata"></video>
         <img class="grid-img" src="links/alarecherche/POSTER_2-min.jpg" alt="" />
-      </div>  
+      </div>
 
-        
+      <div class="grid-row col-1">
+        <img class="grid-img" src="links/alarecherche/alarecherche8.jpg" alt="" />
+      </div>
+
+      <div class="grid-row col-3">
+        <img class="grid-img" src="links/alarecherche/DSC00544-min.jpg" alt="" />
+        <img class="grid-img" src="links/alarecherche/DSC00545-min.jpg" alt="" />
+        <img class="grid-img" src="links/alarecherche/DSC00546-min.jpg" alt="" />
+      </div>
+
     </section>
-      
-      
-
-    <!-- ── 4 : VIDEO / DARK ── -->
-    <section id="s-video">
-  <img class="video-item" src="links/alarecherche/alarecherche8.jpg" alt="" />
-  <img class="video-item" src="links/alarecherche/DSC00544-min.jpg" alt="" />
-  <img class="video-item" src="links/alarecherche/DSC00545-min.jpg" alt="" />
-  <img class="video-item" src="links/alarecherche/DSC00546-min.jpg" alt="" />
-</section>
       
        <!-- ── 5 : FOOTER ── -->
     <div class="page-end">
