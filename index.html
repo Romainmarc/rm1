@@ -9,10 +9,12 @@
   <link rel="icon" href="/favicon.png" sizes="any" />
   <link rel="icon" href="/favicon.png" type="image/png" sizes="32x32" />
 
+  <link rel="preload" href="fonts/Switzer-Variable.woff2" as="font" type="font/woff2" crossorigin />
   <style>
     @font-face {
       font-family: 'Switzer';
-      src: url('fonts/Switzer-Variable.ttf') format('truetype');
+      src: url('fonts/Switzer-Variable.woff2') format('woff2'),
+           url('fonts/Switzer-Variable.ttf') format('truetype');
       font-weight: 100 900;
       font-style: normal;
     }
@@ -612,15 +614,15 @@
 
       /* ── SCATTER IMAGES ON HOVER ── */
       const images = [
-        "links/diorchristmas/2026-10-13-0009_16x9.jpg",
-        "links/lesplisdureel/lpdr1.jpg",
-        "links/diorsans/diorsans1.png",
-        "links/recreationcontemporaine/recreationcontemporaine10.jpg",
-        "links/beachclub/beachclub1.jpg",
-        "links/corinthe/corinthe2.jpg",
-        "links/alarecherche/alarecherche1.jpg",
-        "links/arco/arcostudiovisitcardmockup.png",
-        "links/ostensible/ostensible8.jpg",
+        "media/diorchristmas/2026-10-13-0009_16x9-hover.webp",
+        "media/lesplisdureel/lpdr1-hover.webp",
+        "media/diorsans/diorsans1-hover.webp",
+        "media/recreationcontemporaine/recreationcontemporaine10-hover.webp",
+        "media/beachclub/beachclub1-hover.webp",
+        "media/corinthe/corinthe2-hover.webp",
+        "media/alarecherche/alarecherche1-hover.webp",
+        "media/arco/arcostudiovisitcardmockup-hover.webp",
+        "media/ostensible/ostensible8-hover.webp",
       ];
 
       const VISIBLE_AT_ONCE = 1;
